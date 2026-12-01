@@ -38,7 +38,39 @@
       padding: 12px 14px;
     }
 
-    h1 { font-size: 1.02rem; margin: 0 0 10px 0; font-weight: 700; }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    h1 { font-size: 1.02rem; margin: 0; font-weight: 700; }
+
+    .weight-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 4px 8px;
+    }
+    .weight-box input {
+      width: 54px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+    }
 
     .day-tabs {
       display: grid;
@@ -104,6 +136,49 @@
     }
     .badge.rest { background: rgba(148, 163, 184, 0.16); color: var(--muted); }
 
+    .kcal-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(51, 65, 85, 0.65);
+    }
+    .kcal-cell {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .kcal-label { font-size: 0.68rem; color: var(--muted); }
+    .kcal-val { font-size: 0.92rem; font-weight: 800; color: #38bdf8; margin-top: 2px; }
+    .kcal-val.total { color: #34d399; }
+
+    .cardio-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cardio-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cardio-controls select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.76rem;
+    }
+
     button {
       border: none;
       border-radius: 9px;
@@ -130,7 +205,7 @@
       margin-bottom: 12px;
     }
 
-    .ex-name { font-size: 0.96rem; font-weight: 700; margin: 0 0 6px 0; }
+    .ex-name { font-size: 0.96rem; font-weight: 700; margin: 0 0 4px 0; }
     .ex-note { font-size: 0.74rem; color: var(--muted); margin-bottom: 10px; }
 
     .set-row {
@@ -175,6 +250,7 @@
       margin-top: 10px;
       padding-top: 8px;
       border-top: 1px dashed var(--border);
+      flex-wrap: wrap;
     }
 
     .timer-bar {
@@ -204,7 +280,17 @@
 <body>
 
 <header>
-  <h1>점진적 과부하 트래커</h1>
+  <div class="header-top">
+    <h1>점진적 과부하 트래커</h1>
+    <div style="display:flex; align-items:center; gap:6px;">
+      <label class="weight-box">
+        <span>체중</span>
+        <input type="number" id="bodyWeightInput" min="40" max="150" step="0.5" />
+        <span>kg</span>
+      </label>
+      <button type="button" id="btnNotify" class="outline">알림 설정</button>
+    </div>
+  </div>
   <div class="day-tabs" id="dayTabs"></div>
 </header>
 
@@ -231,106 +317,167 @@
 
 <script>
 (function () {
-  var STORAGE_KEY = "WORKOUT_TRACKER_MON_TUE_THU_FRI_V1";
-  var TIMER_KEY = "WORKOUT_TRACKER_TIMER_END_V1";
+  var STORAGE_KEY = "PROGRESSIVE_OVERLOAD_TRACKER_PERMANENT_DB_V1";
+  var TIMER_KEY = "PROGRESSIVE_OVERLOAD_TRACKER_TIMER_END_V1";
   var DAYS = ["월", "화", "수", "목", "금", "토", "일"];
+  // 71kg 기준 20분 수행 시 체감 ~350 kcal (분당 17.5 kcal)에 맞춘 보정 계수
+  var CARDIO_MODES = {
+    treadmill_session: { label: "트레드밀 세션 (20분≈350kcal)", kcalPerMinAt71kg: 17.5 },
+    incline_walk: { label: "인클라인 경사 걷기 (20분≈310kcal)", kcalPerMinAt71kg: 15.5 },
+    light_walk: { label: "가벼운 걷기 (20분≈180kcal)", kcalPerMinAt71kg: 9.0 }
+  };
   var timerId = null;
 
-  function ex(name, step, restSec, weight, reps, sets, note) {
+  function ex(name, step, restSec, weight, reps, sets, note, kcalPerSetAt71kg) {
     return {
       name: name,
       step: step,
       restSec: restSec,
       note: note || "",
+      kcalPerSetAt71kg: kcalPerSetAt71kg || (step === 5 ? 11.0 : 6.0),
       sets: Array.from({ length: sets }, function () {
         return { weight: weight, reps: reps, done: false };
       })
     };
   }
 
-  function initialRoutine() {
+  function defaultRoutine() {
     return {
       selectedDay: 0,
+      bodyWeight: 71,
       days: [
         {
           isRest: false,
           title: "월요일 — 가슴·삼두·측후면 어깨",
+          cardio: { minutes: 20, mode: "treadmill_session", done: false },
           exercises: [
-            ex("바벨 벤치프레스", 5, 150, 55, 10, 4, "55kg 기준 10~12회 안정화 후 60kg 증량"),
-            ex("인클라인 덤벨프레스", 5, 120, 15, 10, 3, "14~16kg 구간 정자세"),
-            ex("체스트 플라이", 1, 90, 35, 12, 3, "수축 1초 정지"),
-            ex("케이블 푸쉬다운", 1, 90, 25, 12, 3, "삼두 출력 확보"),
-            ex("사레레", 1, 75, 6, 15, 2, "측면 삼각근 (최대 20회)"),
-            ex("후면 레이즈", 1, 75, 5, 15, 2, "후면 삼각근")
+            ex("바벨 벤치프레스", 5, 150, 55, 10, 4, "55kg 기준 10~12회 안정화 후 60kg(+5kg) 증량 · RIR 1~2", 12.0),
+            ex("인클라인 덤벨프레스", 5, 120, 14, 10, 3, "14~16kg 구간 정자세 수행", 10.5),
+            ex("체스트 플라이", 1, 90, 35, 12, 3, "수축 지점 1초 정지", 6.5),
+            ex("케이블 푸쉬다운 (삼두)", 1, 90, 25, 12, 3, "레이즈 전 삼두 출력 확보", 6.0),
+            ex("사레레", 1, 75, 6, 15, 2, "측면 삼각근 · 최대 20회까지 누적", 5.5),
+            ex("후면 레이즈", 1, 75, 5, 15, 2, "후면 삼각근 고립 · 최대 20회", 5.5)
           ]
         },
         {
           isRest: false,
           title: "화요일 — 하체·어깨·암풀다운/바벨컬",
+          cardio: { minutes: 20, mode: "treadmill_session", done: false },
           exercises: [
-            ex("스미스 스쿼트 (앞벅지 집중)", 5, 150, 45, 10, 4, "뒤꿈치 원판 + 좁은 보폭, 허리 중립"),
-            ex("머신 숄더프레스", 5, 120, 30, 10, 3, "12회×3셋 달성 시 +5kg"),
-            ex("루마니안 데드리프트", 5, 120, 45, 10, 3, "스트랩 착용, 허리 말리기 직전 ROM"),
-            ex("사레레", 1, 75, 6, 15, 2, "사레레 별도 수행"),
-            ex("케레레", 1, 75, 12, 15, 2, "케레레 별도 수행"),
-            ex("암풀다운", 1, 90, 25, 12, 3, "팔꿈치 고정"),
-            ex("바벨컬", 1, 90, 25, 12, 3, "25kg 12회×3셋")
+            ex("스미스 스쿼트 (앞벅지 집중)", 5, 150, 45, 10, 4, "뒤꿈치 원판 받침 + 좁은 보폭 · 허리 중립(벨트 미사용)", 13.0),
+            ex("머신 숄더프레스", 5, 120, 30, 10, 3, "12회×3셋 달성 시 +5kg 증량", 10.0),
+            ex("루마니안 데드리프트", 5, 120, 45, 10, 3, "스트랩 착용 · 허리 말리기 직전 ROM 유지", 12.5),
+            ex("사레레", 1, 75, 6, 15, 2, "사레레 별도 수행 · 최대 20회", 5.5),
+            ex("케레레", 1, 75, 12, 15, 2, "케레레 별도 수행 · 최대 20회", 5.5),
+            ex("암풀다운", 1, 90, 25, 12, 3, "팔꿈치 고정(이두 개입 차단)", 6.0),
+            ex("바벨컬", 1, 90, 25, 12, 3, "빈바 웜업 후 25kg 12회×3셋", 6.5)
           ]
         },
-        { isRest: true, title: "수요일 — 휴식일", exercises: [] },
+        { isRest: true, title: "수요일 — 휴식일", cardio: { minutes: 0, mode: "treadmill_session", done: false }, exercises: [] },
         {
           isRest: false,
           title: "목요일 — 등·측면·삼두/전완",
+          cardio: { minutes: 20, mode: "treadmill_session", done: false },
           exercises: [
-            ex("풀업 (맨몸/어시스트)", 5, 150, 0, 5, 3, "3세트 총합 횟수 누적 / 보조 -5kg"),
-            ex("시티드 로우", 5, 120, 40, 10, 3, "12회×3셋 달성 시 +5kg"),
-            ex("바벨 로우", 5, 120, 40, 10, 3, "허리 중립 유지"),
-            ex("사레레", 1, 75, 6, 15, 2, "측면 삼각근"),
-            ex("케레레", 1, 75, 12, 15, 2, "케이블 측면"),
-            ex("덤벨 오버헤드 익스텐션", 1, 90, 10, 12, 2, "삼두 장두")
+            ex("풀업 (맨몸/어시스트)", 5, 150, 0, 5, 3, "3세트 총합 횟수 누적 / 어시스트 보조 -5kg", 12.0),
+            ex("시티드 로우", 5, 120, 40, 10, 3, "12회×3셋 달성 시 +5kg 증량", 10.5),
+            ex("바벨 로우", 5, 120, 40, 10, 3, "허리 중립 유지하며 견갑 수축", 11.5),
+            ex("사레레", 1, 75, 6, 15, 2, "측면 삼각근 · 최대 20회", 5.5),
+            ex("케레레", 1, 75, 12, 15, 2, "케레레 별도 수행 · 최대 20회", 5.5),
+            ex("덤벨 오버헤드 익스텐션", 1, 90, 10, 12, 2, "삼두 장두 보강", 6.0)
           ]
         },
         {
           isRest: false,
           title: "금요일 — 가슴·등/후면 보조·복근/어깨/팔",
+          cardio: { minutes: 20, mode: "treadmill_session", done: false },
           exercises: [
-            ex("덤벨 벤치프레스", 5, 120, 16, 10, 4, "16kg 정자세 누적"),
-            ex("인클라인 스미스 프레스", 5, 120, 40, 10, 3, "윗가슴 보조"),
-            ex("리버스 펙덱 플라이", 1, 75, 25, 15, 3, "후면 삼각근"),
-            ex("랫풀다운", 5, 120, 45, 12, 3, "15회×3셋 달성 시 +5kg"),
-            ex("케이블 크런치", 1, 75, 30, 15, 2, "케이블 크런치 별도 수행"),
-            ex("행잉 니 레그레이즈", 1, 75, 0, 12, 2, "행잉 레그레이즈 별도 수행"),
-            ex("사레레", 1, 75, 6, 15, 2, "측면 삼각근"),
-            ex("케레레", 1, 75, 12, 15, 2, "케이블 측면"),
-            ex("인클라인 덤벨컬", 1, 90, 8, 12, 2, "이두 장두")
+            ex("덤벨 벤치프레스", 5, 120, 16, 10, 4, "14~16kg 구간 정자세 점진적 과부하", 10.5),
+            ex("인클라인 스미스 프레스", 5, 120, 40, 10, 3, "윗가슴 보조", 10.0),
+            ex("리버스 펙덱 플라이", 1, 75, 25, 15, 3, "후면 삼각근 타격 · 최대 20회", 5.5),
+            ex("랫풀다운", 5, 120, 45, 12, 3, "15회×3셋 달성 시 +5kg 증량", 10.0),
+            ex("케이블 크런치", 1, 75, 30, 15, 2, "케이블 크런치 별도 수행", 5.0),
+            ex("행잉 니 레그레이즈", 1, 75, 0, 12, 2, "행잉 레그레이즈 별도 수행", 5.5),
+            ex("사레레", 1, 75, 6, 15, 2, "측면 삼각근 · 최대 20회", 5.5),
+            ex("케레레", 1, 75, 12, 15, 2, "케레레 별도 수행 · 최대 20회", 5.5),
+            ex("인클라인 덤벨컬", 1, 90, 8, 12, 2, "이두 장두 보강", 6.0)
           ]
         },
-        { isRest: true, title: "토요일 — 휴식일", exercises: [] },
-        { isRest: true, title: "일요일 — 휴식일", exercises: [] }
+        { isRest: true, title: "토요일 — 휴식일", cardio: { minutes: 0, mode: "treadmill_session", done: false }, exercises: [] },
+        { isRest: true, title: "일요일 — 휴식일", cardio: { minutes: 0, mode: "treadmill_session", done: false }, exercises: [] }
       ]
     };
   }
 
-  function loadData() {
+  function normalizeState(parsed) {
+    var base = defaultRoutine();
+    if (!parsed || typeof parsed !== "object") return base;
+    var bw = Number(parsed.bodyWeight);
+    var days = Array.isArray(parsed.days) && parsed.days.length === 7
+      ? parsed.days.map(function (d, idx) {
+          var fb = base.days[idx];
+          var c = d && d.cardio ? d.cardio : fb.cardio;
+          return {
+            isRest: Boolean(d && d.isRest !== undefined ? d.isRest : fb.isRest),
+            title: (d && d.title) || fb.title,
+            cardio: {
+              minutes: Math.max(0, Number(c && c.minutes !== undefined ? c.minutes : fb.cardio.minutes) || 0),
+              mode: CARDIO_MODES[c && c.mode] ? c.mode : fb.cardio.mode,
+              done: Boolean(c && c.done)
+            },
+            exercises: Array.isArray(d && d.exercises) ? d.exercises : fb.exercises
+          };
+        })
+      : base.days;
+    return {
+      selectedDay: Math.min(6, Math.max(0, Number(parsed.selectedDay) || 0)),
+      bodyWeight: bw > 0 ? bw : 71,
+      days: days
+    };
+  }
+
+  function loadRoutine() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        var parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.days) && parsed.days.length === 7) return parsed;
+        var norm = normalizeState(JSON.parse(raw));
+        saveRoutine(norm);
+        return norm;
       }
     } catch (e) {}
-    var init = initialRoutine();
-    saveData(init);
+    var init = defaultRoutine();
+    saveRoutine(init);
     return init;
   }
 
-  function saveData(d) {
+  function saveRoutine(d) {
     state = d;
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
-  var state = loadData();
+  var state = loadRoutine();
 
+  function calcDayCalories(day) {
+    if (!day || day.isRest) return { weightKcal: 0, cardioKcal: 0, totalKcal: 0 };
+    var bw = Number(state.bodyWeight) || 71;
+    var bwRatio = bw / 71;
+    var weightKcal = 0;
+    (day.exercises || []).forEach(function (e) {
+      var setsCount = (e.sets || []).length;
+      var basePerSet = Number(e.kcalPerSetAt71kg) || (e.step === 5 ? 11.0 : 6.0);
+      weightKcal += setsCount * basePerSet * bwRatio;
+    });
+    var cMode = CARDIO_MODES[day.cardio && day.cardio.mode] || CARDIO_MODES.treadmill_session;
+    var cMin = Number(day.cardio && day.cardio.minutes) || 0;
+    var cardioKcal = cMin * cMode.kcalPerMinAt71kg * bwRatio;
+    return {
+      weightKcal: Math.round(weightKcal),
+      cardioKcal: Math.round(cardioKcal),
+      totalKcal: Math.round(weightKcal + cardioKcal)
+    };
+  }
+
+  // 타이머
   function getTimer() {
     try {
       var raw = localStorage.getItem(TIMER_KEY);
@@ -409,6 +556,9 @@
   });
 
   function render() {
+    var bwInput = document.getElementById("bodyWeightInput");
+    if (bwInput) bwInput.value = state.bodyWeight;
+
     var tabs = document.getElementById("dayTabs");
     tabs.innerHTML = "";
     state.days.forEach(function (d, idx) {
@@ -418,13 +568,14 @@
       btn.innerHTML = "<span>" + DAYS[idx] + "</span><span style='font-size:0.65rem;color:var(--muted);margin-top:2px;'>" + (d.isRest ? "휴식" : "운동") + "</span><span class='dot'></span>";
       btn.addEventListener("click", function () {
         state.selectedDay = idx;
-        saveData(state);
+        saveRoutine(state);
         render();
       });
       tabs.appendChild(btn);
     });
 
     var day = state.days[state.selectedDay];
+    var kcal = calcDayCalories(day);
     var banner = document.getElementById("dayBanner");
     banner.innerHTML = "";
 
@@ -442,7 +593,7 @@
     toggleBtn.textContent = day.isRest ? "운동일로 변경" : "휴식일로 변경";
     toggleBtn.addEventListener("click", function () {
       day.isRest = !day.isRest;
-      saveData(state);
+      saveRoutine(state);
       render();
     });
     rightBtns.appendChild(toggleBtn);
@@ -454,7 +605,8 @@
       resetBtn.textContent = "체크 초기화";
       resetBtn.addEventListener("click", function () {
         day.exercises.forEach(function (e) { e.sets.forEach(function (s) { s.done = false; }); });
-        saveData(state);
+        if (day.cardio) day.cardio.done = false;
+        saveRoutine(state);
         render();
       });
       rightBtns.appendChild(resetBtn);
@@ -469,6 +621,82 @@
     titleDiv.style.fontSize = "0.84rem";
     titleDiv.textContent = day.title;
     banner.appendChild(titleDiv);
+
+    var kcalStrip = document.createElement("div");
+    kcalStrip.className = "kcal-strip";
+    kcalStrip.innerHTML =
+      "<div class='kcal-cell'><div class='kcal-label'>웨이트 예상</div><div class='kcal-val'>" + kcal.weightKcal + " kcal</div></div>" +
+      "<div class='kcal-cell'><div class='kcal-label'>유산소 예상</div><div class='kcal-val'>" + kcal.cardioKcal + " kcal</div></div>" +
+      "<div class='kcal-cell'><div class='kcal-label'>총 예상 소모</div><div class='kcal-val total'>" + kcal.totalKcal + " kcal</div></div>";
+    banner.appendChild(kcalStrip);
+
+    if (!day.isRest) {
+      var cBox = document.createElement("div");
+      cBox.className = "cardio-box";
+
+      var cLeft = document.createElement("div");
+      cLeft.innerHTML = "<strong style='font-size:0.82rem;'>유산소 설정</strong> <span style='font-size:0.74rem;color:var(--muted);'>(" + day.cardio.minutes + "분 · 약 " + kcal.cardioKcal + "kcal)</span>";
+
+      var cRight = document.createElement("div");
+      cRight.className = "cardio-controls";
+
+      var modeSel = document.createElement("select");
+      Object.keys(CARDIO_MODES).forEach(function (k) {
+        var opt = document.createElement("option");
+        opt.value = k;
+        opt.textContent = CARDIO_MODES[k].label;
+        if (day.cardio.mode === k) opt.selected = true;
+        modeSel.appendChild(opt);
+      });
+      modeSel.addEventListener("change", function (ev) {
+        day.cardio.mode = ev.target.value;
+        saveRoutine(state);
+        render();
+      });
+
+      var minStepper = document.createElement("div");
+      minStepper.className = "stepper";
+      var minMinus = document.createElement("button");
+      minMinus.type = "button";
+      minMinus.textContent = "-5";
+      minMinus.addEventListener("click", function () {
+        day.cardio.minutes = Math.max(0, day.cardio.minutes - 5);
+        saveRoutine(state);
+        render();
+      });
+      var minSpan = document.createElement("span");
+      minSpan.style.padding = "0 8px";
+      minSpan.textContent = day.cardio.minutes + "분";
+      var minPlus = document.createElement("button");
+      minPlus.type = "button";
+      minPlus.textContent = "+5";
+      minPlus.addEventListener("click", function () {
+        day.cardio.minutes = Math.min(120, day.cardio.minutes + 5);
+        saveRoutine(state);
+        render();
+      });
+      minStepper.appendChild(minMinus);
+      minStepper.appendChild(minSpan);
+      minStepper.appendChild(minPlus);
+
+      var cChk = document.createElement("button");
+      cChk.type = "button";
+      cChk.className = "check-btn" + (day.cardio.done ? " done" : "");
+      cChk.textContent = day.cardio.done ? "✓" : "";
+      cChk.addEventListener("click", function () {
+        day.cardio.done = !day.cardio.done;
+        saveRoutine(state);
+        render();
+      });
+
+      cRight.appendChild(modeSel);
+      cRight.appendChild(minStepper);
+      cRight.appendChild(cChk);
+
+      cBox.appendChild(cLeft);
+      cBox.appendChild(cRight);
+      banner.appendChild(cBox);
+    }
 
     var list = document.getElementById("exerciseList");
     list.innerHTML = "";
@@ -501,7 +729,7 @@
         wMinus.textContent = "-" + e.step;
         wMinus.addEventListener("click", function () {
           s.weight = Math.max(0, Number((s.weight - e.step).toFixed(2)));
-          saveData(state);
+          saveRoutine(state);
           render();
         });
         var wSpan = document.createElement("span");
@@ -511,7 +739,7 @@
         wPlus.textContent = "+" + e.step;
         wPlus.addEventListener("click", function () {
           s.weight = Number((s.weight + e.step).toFixed(2));
-          saveData(state);
+          saveRoutine(state);
           render();
         });
         wBox.appendChild(wMinus);
@@ -525,7 +753,7 @@
         rMinus.textContent = "-";
         rMinus.addEventListener("click", function () {
           s.reps = Math.max(1, s.reps - 1);
-          saveData(state);
+          saveRoutine(state);
           render();
         });
         var rSpan = document.createElement("span");
@@ -534,8 +762,8 @@
         rPlus.type = "button";
         rPlus.textContent = "+";
         rPlus.addEventListener("click", function () {
-          s.reps += 1;
-          saveData(state);
+          s.reps = Math.min(20, s.reps + 1);
+          saveRoutine(state);
           render();
         });
         rBox.appendChild(rMinus);
@@ -548,7 +776,7 @@
         chk.textContent = s.done ? "✓" : "";
         chk.addEventListener("click", function () {
           s.done = !s.done;
-          saveData(state);
+          saveRoutine(state);
           render();
           if (s.done) startTimer(e.restSec, e.name + " 휴식");
         });
@@ -569,7 +797,7 @@
       stepToggleBtn.textContent = e.step === 1 ? "고립(1kg) → 다관절(5kg)" : "다관절(5kg) → 고립(1kg)";
       stepToggleBtn.addEventListener("click", function () {
         e.step = e.step === 1 ? 5 : 1;
-        saveData(state);
+        saveRoutine(state);
         render();
       });
 
@@ -578,7 +806,7 @@
       delSetBtn.className = "outline";
       delSetBtn.textContent = "-세트";
       delSetBtn.addEventListener("click", function () {
-        if (e.sets.length > 1) { e.sets.pop(); saveData(state); render(); }
+        if (e.sets.length > 1) { e.sets.pop(); saveRoutine(state); render(); }
       });
 
       var addSetBtn = document.createElement("button");
@@ -588,7 +816,7 @@
       addSetBtn.addEventListener("click", function () {
         var last = e.sets[e.sets.length - 1] || { weight: 20, reps: 10 };
         e.sets.push({ weight: last.weight, reps: last.reps, done: false });
-        saveData(state);
+        saveRoutine(state);
         render();
       });
 
@@ -600,6 +828,21 @@
       list.appendChild(card);
     });
   }
+
+  document.getElementById("bodyWeightInput").addEventListener("change", function (ev) {
+    var val = Number(ev.target.value);
+    if (val > 0) {
+      state.bodyWeight = val;
+      saveRoutine(state);
+      render();
+    }
+  });
+
+  document.getElementById("btnNotify").addEventListener("click", function () {
+    if ("Notification" in window) {
+      Notification.requestPermission();
+    }
+  });
 
   document.querySelectorAll("[data-sec]").forEach(function (b) {
     b.addEventListener("click", function () {
