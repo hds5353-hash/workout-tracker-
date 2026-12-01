@@ -61,7 +61,7 @@
       padding: 4px 8px;
     }
     .weight-box input {
-      width: 54px;
+      width: 52px;
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
@@ -110,7 +110,7 @@
       padding: 14px;
     }
 
-    .day-banner {
+    .panel-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -118,7 +118,7 @@
       margin-bottom: 12px;
     }
 
-    .day-banner-top {
+    .row-between {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -136,7 +136,7 @@
     }
     .badge.rest { background: rgba(148, 163, 184, 0.16); color: var(--muted); }
 
-    .kcal-strip {
+    .kcal-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
@@ -144,7 +144,7 @@
       padding-top: 10px;
       border-top: 1px solid rgba(51, 65, 85, 0.65);
     }
-    .kcal-cell {
+    .kcal-item {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -154,29 +154,70 @@
     .kcal-val { font-size: 0.92rem; font-weight: 800; color: #38bdf8; margin-top: 2px; }
     .kcal-val.total { color: #34d399; }
 
-    .cardio-box {
+    .cardio-section {
       margin-top: 12px;
-      padding-top: 10px;
+      padding-top: 12px;
       border-top: 1px dashed var(--border);
+    }
+
+    .cardio-type-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .cardio-type-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cardio-type-btn.active {
+      background: rgba(59, 130, 246, 0.22);
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .cardio-params {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .param-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .cardio-controls {
-      display: flex;
-      align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
     }
-    .cardio-controls select {
-      background: var(--bg);
-      color: var(--text);
+    .param-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+
+    .mini-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 0.76rem;
+      overflow: hidden;
+    }
+    .mini-stepper button {
+      border-radius: 0;
+      padding: 5px 8px;
+      background: transparent;
+      font-size: 0.82rem;
+    }
+    .mini-stepper span {
+      min-width: 48px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
     }
 
     button {
@@ -295,7 +336,7 @@
 </header>
 
 <div class="container">
-  <div class="day-banner" id="dayBanner"></div>
+  <div class="panel-card" id="dayBanner"></div>
   <div id="exerciseList"></div>
 </div>
 
@@ -317,15 +358,9 @@
 
 <script>
 (function () {
-  var STORAGE_KEY = "PROGRESSIVE_OVERLOAD_TRACKER_PERMANENT_DB_V1";
-  var TIMER_KEY = "PROGRESSIVE_OVERLOAD_TRACKER_TIMER_END_V1";
+  var STORAGE_KEY = "WORKOUT_TRACKER_TREADMILL_V1";
+  var TIMER_KEY = "WORKOUT_TRACKER_TIMER_END_V1";
   var DAYS = ["월", "화", "수", "목", "금", "토", "일"];
-  // 71kg 기준 20분 수행 시 체감 ~350 kcal (분당 17.5 kcal)에 맞춘 보정 계수
-  var CARDIO_MODES = {
-    treadmill_session: { label: "트레드밀 세션 (20분≈350kcal)", kcalPerMinAt71kg: 17.5 },
-    incline_walk: { label: "인클라인 경사 걷기 (20분≈310kcal)", kcalPerMinAt71kg: 15.5 },
-    light_walk: { label: "가벼운 걷기 (20분≈180kcal)", kcalPerMinAt71kg: 9.0 }
-  };
   var timerId = null;
 
   function ex(name, step, restSec, weight, reps, sets, note, kcalPerSetAt71kg) {
@@ -341,6 +376,18 @@
     };
   }
 
+  function makeCardio() {
+    return {
+      type: "interval", // "interval" | "steady"
+      minutes: 20,
+      incline: 8,       // 경사도 (%)
+      rounds: 6,        // 인터벌 라운드 수
+      modSpeed: 6.5,    // 중강도 속도 (km/h)
+      lowSpeed: 3.5,    // 저강도 속도 (km/h)
+      done: false
+    };
+  }
+
   function defaultRoutine() {
     return {
       selectedDay: 0,
@@ -349,7 +396,7 @@
         {
           isRest: false,
           title: "월요일 — 가슴·삼두·측후면 어깨",
-          cardio: { minutes: 20, mode: "treadmill_session", done: false },
+          cardio: makeCardio(),
           exercises: [
             ex("바벨 벤치프레스", 5, 150, 55, 10, 4, "55kg 기준 10~12회 안정화 후 60kg(+5kg) 증량 · RIR 1~2", 12.0),
             ex("인클라인 덤벨프레스", 5, 120, 14, 10, 3, "14~16kg 구간 정자세 수행", 10.5),
@@ -362,7 +409,7 @@
         {
           isRest: false,
           title: "화요일 — 하체·어깨·암풀다운/바벨컬",
-          cardio: { minutes: 20, mode: "treadmill_session", done: false },
+          cardio: makeCardio(),
           exercises: [
             ex("스미스 스쿼트 (앞벅지 집중)", 5, 150, 45, 10, 4, "뒤꿈치 원판 받침 + 좁은 보폭 · 허리 중립(벨트 미사용)", 13.0),
             ex("머신 숄더프레스", 5, 120, 30, 10, 3, "12회×3셋 달성 시 +5kg 증량", 10.0),
@@ -373,11 +420,11 @@
             ex("바벨컬", 1, 90, 25, 12, 3, "빈바 웜업 후 25kg 12회×3셋", 6.5)
           ]
         },
-        { isRest: true, title: "수요일 — 휴식일", cardio: { minutes: 0, mode: "treadmill_session", done: false }, exercises: [] },
+        { isRest: true, title: "수요일 — 휴식일", cardio: makeCardio(), exercises: [] },
         {
           isRest: false,
           title: "목요일 — 등·측면·삼두/전완",
-          cardio: { minutes: 20, mode: "treadmill_session", done: false },
+          cardio: makeCardio(),
           exercises: [
             ex("풀업 (맨몸/어시스트)", 5, 150, 0, 5, 3, "3세트 총합 횟수 누적 / 어시스트 보조 -5kg", 12.0),
             ex("시티드 로우", 5, 120, 40, 10, 3, "12회×3셋 달성 시 +5kg 증량", 10.5),
@@ -390,7 +437,7 @@
         {
           isRest: false,
           title: "금요일 — 가슴·등/후면 보조·복근/어깨/팔",
-          cardio: { minutes: 20, mode: "treadmill_session", done: false },
+          cardio: makeCardio(),
           exercises: [
             ex("덤벨 벤치프레스", 5, 120, 16, 10, 4, "14~16kg 구간 정자세 점진적 과부하", 10.5),
             ex("인클라인 스미스 프레스", 5, 120, 40, 10, 3, "윗가슴 보조", 10.0),
@@ -403,8 +450,8 @@
             ex("인클라인 덤벨컬", 1, 90, 8, 12, 2, "이두 장두 보강", 6.0)
           ]
         },
-        { isRest: true, title: "토요일 — 휴식일", cardio: { minutes: 0, mode: "treadmill_session", done: false }, exercises: [] },
-        { isRest: true, title: "일요일 — 휴식일", cardio: { minutes: 0, mode: "treadmill_session", done: false }, exercises: [] }
+        { isRest: true, title: "토요일 — 휴식일", cardio: makeCardio(), exercises: [] },
+        { isRest: true, title: "일요일 — 휴식일", cardio: makeCardio(), exercises: [] }
       ]
     };
   }
@@ -416,14 +463,18 @@
     var days = Array.isArray(parsed.days) && parsed.days.length === 7
       ? parsed.days.map(function (d, idx) {
           var fb = base.days[idx];
-          var c = d && d.cardio ? d.cardio : fb.cardio;
+          var c = (d && d.cardio) || fb.cardio;
           return {
             isRest: Boolean(d && d.isRest !== undefined ? d.isRest : fb.isRest),
             title: (d && d.title) || fb.title,
             cardio: {
-              minutes: Math.max(0, Number(c && c.minutes !== undefined ? c.minutes : fb.cardio.minutes) || 0),
-              mode: CARDIO_MODES[c && c.mode] ? c.mode : fb.cardio.mode,
-              done: Boolean(c && c.done)
+              type: c.type === "steady" ? "steady" : "interval",
+              minutes: Math.max(0, Number(c.minutes !== undefined ? c.minutes : 20) || 0),
+              incline: Math.max(0, Number(c.incline !== undefined ? c.incline : 8) || 0),
+              rounds: Math.max(1, Number(c.rounds !== undefined ? c.rounds : 6) || 1),
+              modSpeed: Math.max(1, Number(c.modSpeed !== undefined ? c.modSpeed : 6.5) || 6.5),
+              lowSpeed: Math.max(1, Number(c.lowSpeed !== undefined ? c.lowSpeed : 3.5) || 3.5),
+              done: Boolean(c.done)
             },
             exercises: Array.isArray(d && d.exercises) ? d.exercises : fb.exercises
           };
@@ -457,6 +508,22 @@
 
   var state = loadRoutine();
 
+  function calcCardioKcal(cardio, bw) {
+    if (!cardio || cardio.minutes <= 0) return 0;
+    var incBonus = 1 + (Number(cardio.incline) || 0) * 0.04;
+    if (cardio.type === "interval") {
+      var avgSpeed = ((Number(cardio.modSpeed) || 6.5) + (Number(cardio.lowSpeed) || 3.5)) / 2;
+      var roundFactor = 1 + Math.min(0.25, Math.max(0, ((Number(cardio.rounds) || 6) - 4) * 0.03));
+      // 71kg, 20분, 경사 8%, 중강도 6.5 / 저강도 3.5, 6라운드 기준 체감 ~350 kcal 수준 보정
+      var kcalPerMin = (11.5 + avgSpeed * 0.65) * incBonus * roundFactor;
+      return Math.round(cardio.minutes * kcalPerMin * (bw / 71));
+    } else {
+      var speed = Number(cardio.modSpeed) || 5.5;
+      var kcalPerMinSteady = (9.5 + speed * 0.65) * incBonus;
+      return Math.round(cardio.minutes * kcalPerMinSteady * (bw / 71));
+    }
+  }
+
   function calcDayCalories(day) {
     if (!day || day.isRest) return { weightKcal: 0, cardioKcal: 0, totalKcal: 0 };
     var bw = Number(state.bodyWeight) || 71;
@@ -467,12 +534,10 @@
       var basePerSet = Number(e.kcalPerSetAt71kg) || (e.step === 5 ? 11.0 : 6.0);
       weightKcal += setsCount * basePerSet * bwRatio;
     });
-    var cMode = CARDIO_MODES[day.cardio && day.cardio.mode] || CARDIO_MODES.treadmill_session;
-    var cMin = Number(day.cardio && day.cardio.minutes) || 0;
-    var cardioKcal = cMin * cMode.kcalPerMinAt71kg * bwRatio;
+    var cardioKcal = calcCardioKcal(day.cardio, bw);
     return {
       weightKcal: Math.round(weightKcal),
-      cardioKcal: Math.round(cardioKcal),
+      cardioKcal: cardioKcal,
       totalKcal: Math.round(weightKcal + cardioKcal)
     };
   }
@@ -555,6 +620,39 @@
     if (!document.hidden) tick();
   });
 
+  function makeParamControl(labelText, valText, onMinus, onPlus) {
+    var box = document.createElement("div");
+    box.className = "param-box";
+
+    var lbl = document.createElement("span");
+    lbl.className = "param-label";
+    lbl.textContent = labelText;
+
+    var st = document.createElement("div");
+    st.className = "mini-stepper";
+
+    var mBtn = document.createElement("button");
+    mBtn.type = "button";
+    mBtn.textContent = "-";
+    mBtn.addEventListener("click", onMinus);
+
+    var txt = document.createElement("span");
+    txt.textContent = valText;
+
+    var pBtn = document.createElement("button");
+    pBtn.type = "button";
+    pBtn.textContent = "+";
+    pBtn.addEventListener("click", onPlus);
+
+    st.appendChild(mBtn);
+    st.appendChild(txt);
+    st.appendChild(pBtn);
+
+    box.appendChild(lbl);
+    box.appendChild(st);
+    return box;
+  }
+
   function render() {
     var bwInput = document.getElementById("bodyWeightInput");
     if (bwInput) bwInput.value = state.bodyWeight;
@@ -580,7 +678,7 @@
     banner.innerHTML = "";
 
     var topRow = document.createElement("div");
-    topRow.className = "day-banner-top";
+    topRow.className = "row-between";
     topRow.innerHTML = "<div><strong>" + DAYS[state.selectedDay] + "요일</strong> <span class='badge " + (day.isRest ? "rest" : "") + "'>" + (day.isRest ? "휴식일" : "운동일") + "</span></div>";
 
     var rightBtns = document.createElement("div");
@@ -622,87 +720,111 @@
     titleDiv.textContent = day.title;
     banner.appendChild(titleDiv);
 
-    var kcalStrip = document.createElement("div");
-    kcalStrip.className = "kcal-strip";
-    kcalStrip.innerHTML =
-      "<div class='kcal-cell'><div class='kcal-label'>웨이트 예상</div><div class='kcal-val'>" + kcal.weightKcal + " kcal</div></div>" +
-      "<div class='kcal-cell'><div class='kcal-label'>유산소 예상</div><div class='kcal-val'>" + kcal.cardioKcal + " kcal</div></div>" +
-      "<div class='kcal-cell'><div class='kcal-label'>총 예상 소모</div><div class='kcal-val total'>" + kcal.totalKcal + " kcal</div></div>";
-    banner.appendChild(kcalStrip);
+    var kcalGrid = document.createElement("div");
+    kcalGrid.className = "kcal-grid";
+    kcalGrid.innerHTML =
+      "<div class='kcal-item'><div class='kcal-label'>웨이트 예상</div><div class='kcal-val'>" + kcal.weightKcal + " kcal</div></div>" +
+      "<div class='kcal-item'><div class='kcal-label'>유산소 예상</div><div class='kcal-val'>" + kcal.cardioKcal + " kcal</div></div>" +
+      "<div class='kcal-item'><div class='kcal-label'>총 예상 소모</div><div class='kcal-val total'>" + kcal.totalKcal + " kcal</div></div>";
+    banner.appendChild(kcalGrid);
 
     if (!day.isRest) {
-      var cBox = document.createElement("div");
-      cBox.className = "cardio-box";
+      var cSec = document.createElement("div");
+      cSec.className = "cardio-section";
 
-      var cLeft = document.createElement("div");
-      cLeft.innerHTML = "<strong style='font-size:0.82rem;'>유산소 설정</strong> <span style='font-size:0.74rem;color:var(--muted);'>(" + day.cardio.minutes + "분 · 약 " + kcal.cardioKcal + "kcal)</span>";
+      var cHead = document.createElement("div");
+      cHead.className = "row-between";
+      cHead.style.marginBottom = "8px";
+      cHead.innerHTML = "<strong style='font-size:0.84rem;'>유산소 설정</strong>";
 
-      var cRight = document.createElement("div");
-      cRight.className = "cardio-controls";
-
-      var modeSel = document.createElement("select");
-      Object.keys(CARDIO_MODES).forEach(function (k) {
-        var opt = document.createElement("option");
-        opt.value = k;
-        opt.textContent = CARDIO_MODES[k].label;
-        if (day.cardio.mode === k) opt.selected = true;
-        modeSel.appendChild(opt);
-      });
-      modeSel.addEventListener("change", function (ev) {
-        day.cardio.mode = ev.target.value;
-        saveRoutine(state);
-        render();
-      });
-
-      var minStepper = document.createElement("div");
-      minStepper.className = "stepper";
-      var minMinus = document.createElement("button");
-      minMinus.type = "button";
-      minMinus.textContent = "-5";
-      minMinus.addEventListener("click", function () {
-        day.cardio.minutes = Math.max(0, day.cardio.minutes - 5);
-        saveRoutine(state);
-        render();
-      });
-      var minSpan = document.createElement("span");
-      minSpan.style.padding = "0 8px";
-      minSpan.textContent = day.cardio.minutes + "분";
-      var minPlus = document.createElement("button");
-      minPlus.type = "button";
-      minPlus.textContent = "+5";
-      minPlus.addEventListener("click", function () {
-        day.cardio.minutes = Math.min(120, day.cardio.minutes + 5);
-        saveRoutine(state);
-        render();
-      });
-      minStepper.appendChild(minMinus);
-      minStepper.appendChild(minSpan);
-      minStepper.appendChild(minPlus);
-
-      var cChk = document.createElement("button");
-      cChk.type = "button";
-      cChk.className = "check-btn" + (day.cardio.done ? " done" : "");
-      cChk.textContent = day.cardio.done ? "✓" : "";
-      cChk.addEventListener("click", function () {
+      var cDoneBtn = document.createElement("button");
+      cDoneBtn.type = "button";
+      cDoneBtn.className = "check-btn" + (day.cardio.done ? " done" : "");
+      cDoneBtn.textContent = day.cardio.done ? "✓" : "";
+      cDoneBtn.addEventListener("click", function () {
         day.cardio.done = !day.cardio.done;
         saveRoutine(state);
         render();
       });
+      cHead.appendChild(cDoneBtn);
+      cSec.appendChild(cHead);
 
-      cRight.appendChild(modeSel);
-      cRight.appendChild(minStepper);
-      cRight.appendChild(cChk);
+      var typeSw = document.createElement("div");
+      typeSw.className = "cardio-type-switch";
 
-      cBox.appendChild(cLeft);
-      cBox.appendChild(cRight);
-      banner.appendChild(cBox);
+      var intBtn = document.createElement("button");
+      intBtn.type = "button";
+      intBtn.className = "cardio-type-btn" + (day.cardio.type === "interval" ? " active" : "");
+      intBtn.textContent = "인클라인 트레드밀 인터벌";
+      intBtn.addEventListener("click", function () {
+        day.cardio.type = "interval";
+        saveRoutine(state);
+        render();
+      });
+
+      var stdBtn = document.createElement("button");
+      stdBtn.type = "button";
+      stdBtn.className = "cardio-type-btn" + (day.cardio.type === "steady" ? " active" : "");
+      stdBtn.textContent = "인클라인 트레드밀 (단일)";
+      stdBtn.addEventListener("click", function () {
+        day.cardio.type = "steady";
+        saveRoutine(state);
+        render();
+      });
+
+      typeSw.appendChild(intBtn);
+      typeSw.appendChild(stdBtn);
+      cSec.appendChild(typeSw);
+
+      var params = document.createElement("div");
+      params.className = "cardio-params";
+
+      params.appendChild(makeParamControl(
+        "시간",
+        day.cardio.minutes + "분",
+        function () { day.cardio.minutes = Math.max(0, day.cardio.minutes - 5); saveRoutine(state); render(); },
+        function () { day.cardio.minutes = Math.min(120, day.cardio.minutes + 5); saveRoutine(state); render(); }
+      ));
+
+      params.appendChild(makeParamControl(
+        "경사도",
+        day.cardio.incline + "%",
+        function () { day.cardio.incline = Math.max(0, Number((day.cardio.incline - 1).toFixed(1))); saveRoutine(state); render(); },
+        function () { day.cardio.incline = Math.min(25, Number((day.cardio.incline + 1).toFixed(1))); saveRoutine(state); render(); }
+      ));
+
+      params.appendChild(makeParamControl(
+        "중강도 속도",
+        day.cardio.modSpeed.toFixed(1) + "km",
+        function () { day.cardio.modSpeed = Math.max(1.0, Number((day.cardio.modSpeed - 0.5).toFixed(1))); saveRoutine(state); render(); },
+        function () { day.cardio.modSpeed = Math.min(18.0, Number((day.cardio.modSpeed + 0.5).toFixed(1))); saveRoutine(state); render(); }
+      ));
+
+      if (day.cardio.type === "interval") {
+        params.appendChild(makeParamControl(
+          "저강도 속도",
+          day.cardio.lowSpeed.toFixed(1) + "km",
+          function () { day.cardio.lowSpeed = Math.max(1.0, Number((day.cardio.lowSpeed - 0.5).toFixed(1))); saveRoutine(state); render(); },
+          function () { day.cardio.lowSpeed = Math.min(12.0, Number((day.cardio.lowSpeed + 0.5).toFixed(1))); saveRoutine(state); render(); }
+        ));
+
+        params.appendChild(makeParamControl(
+          "인터벌 라운드",
+          day.cardio.rounds + "R",
+          function () { day.cardio.rounds = Math.max(1, day.cardio.rounds - 1); saveRoutine(state); render(); },
+          function () { day.cardio.rounds = Math.min(30, day.cardio.rounds + 1); saveRoutine(state); render(); }
+        ));
+      }
+
+      cSec.appendChild(params);
+      banner.appendChild(cSec);
     }
 
     var list = document.getElementById("exerciseList");
     list.innerHTML = "";
 
     if (day.isRest) {
-      list.innerHTML = "<div class='day-banner' style='text-align:center;color:var(--muted);'>" + DAYS[state.selectedDay] + "요일은 휴식일입니다.</div>";
+      list.innerHTML = "<div class='panel-card' style='text-align:center;color:var(--muted);'>" + DAYS[state.selectedDay] + "요일은 휴식일입니다.</div>";
       return;
     }
 
