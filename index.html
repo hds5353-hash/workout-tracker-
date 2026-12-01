@@ -154,6 +154,12 @@
     .kcal-val { font-size: 0.92rem; font-weight: 800; color: #38bdf8; margin-top: 2px; }
     .kcal-val.total { color: #34d399; }
 
+    .kcal-caption {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
     .cardio-section {
       margin-top: 12px;
       padding-top: 12px;
@@ -401,21 +407,25 @@
 
 <script>
 (function () {
-  var STORAGE_KEY = "WORKOUT_TRACKER_TREADMILL_V2";
+  var STORAGE_KEY = "WORKOUT_TRACKER_TREADMILL_V5";
   var TIMER_KEY = "WORKOUT_TRACKER_TIMER_END_V1";
   var DAYS = ["월", "화", "수", "목", "금", "토", "일"];
   var timerId = null;
   var showAddForm = false;
 
-  function ex(name, step, restSec, weight, reps, sets, note, kcalPerSetAt71kg) {
+  function makeSet(weight, reps, done) {
+    return { weight: weight, reps: reps, done: Boolean(done) };
+  }
+
+  function exFromSets(name, step, restSec, note, kcalPerSetAt71kg, setList) {
     return {
       name: name,
       step: step,
       restSec: restSec,
       note: note || "",
-      kcalPerSetAt71kg: kcalPerSetAt71kg || (step === 5 ? 11.0 : 6.0),
-      sets: Array.from({ length: sets }, function () {
-        return { weight: weight, reps: reps, done: false };
+      kcalPerSetAt71kg: kcalPerSetAt71kg || (step === 5 ? 7.5 : 4.0),
+      sets: setList.map(function (item) {
+        return makeSet(item[0], item[1], item[2]);
       })
     };
   }
@@ -428,6 +438,7 @@
       rounds: 6,
       modSpeed: 6.5,
       lowSpeed: 3.5,
+      calFactor: 1.0,
       done: false
     };
   }
@@ -439,59 +450,133 @@
       days: [
         {
           isRest: false,
-          title: "월요일 — 가슴·삼두·측후면 어깨",
+          title: "월요일 — 가슴·삼두·측후면 어깨·유산소",
           cardio: makeCardio(),
           exercises: [
-            ex("바벨 벤치프레스", 5, 150, 55, 10, 4, "55kg 기준 10~12회 안정화 후 60kg(+5kg) 증량 · RIR 1~2", 12.0),
-            ex("인클라인 덤벨프레스", 5, 120, 14, 10, 3, "14~16kg 구간 정자세 수행", 10.5),
-            ex("체스트 플라이", 1, 90, 35, 12, 3, "수축 지점 1초 정지", 6.5),
-            ex("케이블 푸쉬다운 (삼두)", 1, 90, 25, 12, 3, "레이즈 전 삼두 출력 확보", 6.0),
-            ex("사레레", 1, 75, 6, 15, 2, "측면 삼각근 · 최대 20회까지 누적", 5.5),
-            ex("후면 레이즈", 1, 75, 5, 15, 2, "후면 삼각근 고립 · 최대 20회", 5.5)
+            exFromSets("바벨 벤치프레스", 5, 150, "55kg 기준 10~12회 안정화 후 60kg(+5kg) 증량 · RIR 1~2", 8.0, [
+              [55, 10, true], [55, 10, true], [55, 8, true], [55, 8, true]
+            ]),
+            exFromSets("인클라인 덤벨프레스", 1, 120, "14~16kg 구간 정자세 수행", 7.0, [
+              [16, 10, true], [16, 10, true], [16, 10, true]
+            ]),
+            exFromSets("체스트 플라이", 1, 90, "수축 지점 1초 정지", 4.2, [
+              [35, 12, true], [35, 12, true], [35, 12, true]
+            ]),
+            exFromSets("펙덱 플라이", 5, 120, "가슴 수축 보강 · 체스트 플라이 후 수행", 4.5, [
+              [30, 15, false], [30, 15, false], [30, 15, false]
+            ]),
+            exFromSets("케이블 푸쉬다운 (삼두)", 5, 90, "레이즈 전 삼두 출력 확보", 4.2, [
+              [35, 10, true], [35, 10, true], [35, 10, true]
+            ]),
+            exFromSets("사레레", 1, 75, "측면 삼각근 · 최대 20회까지 누적", 3.5, [
+              [6, 15, true], [6, 15, true]
+            ]),
+            exFromSets("후면 레이즈", 1, 75, "후면 삼각근 고립 · 최대 20회", 3.5, [
+              [5, 12, true], [5, 12, true]
+            ]),
+            exFromSets("케레레", 1, 120, "케이블 레터럴 레이즈 별도 수행 · 최대 20회", 3.5, [
+              [12.5, 10, true], [12.5, 10, true]
+            ])
           ]
         },
         {
           isRest: false,
-          title: "화요일 — 하체·어깨·암풀다운/바벨컬",
+          title: "화요일 — 하체·어깨·암풀다운/바벨컬·유산소",
           cardio: makeCardio(),
           exercises: [
-            ex("스미스 스쿼트 (앞벅지 집중)", 5, 150, 45, 10, 4, "뒤꿈치 원판 받침 + 좁은 보폭 · 허리 중립(벨트 미사용)", 13.0),
-            ex("머신 숄더프레스", 5, 120, 30, 10, 3, "12회×3셋 달성 시 +5kg 증량", 10.0),
-            ex("루마니안 데드리프트", 5, 120, 45, 10, 3, "스트랩 착용 · 허리 말리기 직전 ROM 유지", 12.5),
-            ex("사레레", 1, 75, 6, 15, 2, "사레레 별도 수행 · 최대 20회", 5.5),
-            ex("케레레", 1, 75, 12, 15, 2, "케레레 별도 수행 · 최대 20회", 5.5),
-            ex("암풀다운", 1, 90, 25, 12, 3, "팔꿈치 고정(이두 개입 차단)", 6.0),
-            ex("바벨컬", 1, 90, 25, 12, 3, "빈바 웜업 후 25kg 12회×3셋", 6.5)
+            exFromSets("스미스 스쿼트 (앞벅지 집중)", 5, 150, "뒤꿈치 원판 받침 + 좁은 보폭 · 허리 중립(벨트 미사용)", 9.0, [
+              [60, 10, false], [60, 10, false], [60, 10, false], [60, 10, false]
+            ]),
+            exFromSets("머신 숄더프레스", 5, 120, "12회×3셋 달성 시 +5kg 증량", 6.8, [
+              [30, 10, false], [30, 10, false], [30, 10, false]
+            ]),
+            exFromSets("루마니안 데드리프트", 5, 120, "스트랩 착용 · 허리 말리기 직전 ROM 유지", 8.5, [
+              [60, 12, false], [60, 12, false], [60, 12, false]
+            ]),
+            exFromSets("사레레", 1, 75, "사레레 별도 수행 · 최대 20회", 3.5, [
+              [6, 15, false], [6, 15, false], [5, 12, false], [5, 12, false]
+            ]),
+            exFromSets("케레레", 1, 75, "케레레 별도 수행 · 최대 20회", 3.5, [
+              [12, 10, false], [12, 10, false]
+            ]),
+            exFromSets("이너타이", 5, 120, "내전근 고립 수행", 4.0, [
+              [40, 15, false], [40, 15, false], [40, 15, false]
+            ]),
+            exFromSets("아웃타이", 5, 120, "외전근·중둔근 고립 수행", 4.2, [
+              [70, 15, false], [70, 15, false], [70, 15, false]
+            ]),
+            exFromSets("암풀다운", 5, 90, "팔꿈치 고정(이두 개입 차단)", 4.0, [
+              [35, 12, false], [35, 12, false], [35, 12, false]
+            ]),
+            exFromSets("바벨컬", 1, 90, "빈바 웜업 후 25kg 12회×3셋 기준 점진적 과부하", 4.2, [
+              [25, 12, false], [25, 12, false], [25, 12, false]
+            ])
           ]
         },
         { isRest: true, title: "수요일 — 휴식일", cardio: makeCardio(), exercises: [] },
         {
           isRest: false,
-          title: "목요일 — 등·측면·삼두/전완",
+          title: "목요일 — 등·측면·삼두/전완·유산소",
           cardio: makeCardio(),
           exercises: [
-            ex("풀업 (맨몸/어시스트)", 5, 150, 0, 5, 3, "3세트 총합 횟수 누적 / 어시스트 보조 -5kg", 12.0),
-            ex("시티드 로우", 5, 120, 40, 10, 3, "12회×3셋 달성 시 +5kg 증량", 10.5),
-            ex("바벨 로우", 5, 120, 40, 10, 3, "허리 중립 유지하며 견갑 수축", 11.5),
-            ex("사레레", 1, 75, 6, 15, 2, "측면 삼각근 · 최대 20회", 5.5),
-            ex("케레레", 1, 75, 12, 15, 2, "케레레 별도 수행 · 최대 20회", 5.5),
-            ex("덤벨 오버헤드 익스텐션", 1, 90, 10, 12, 2, "삼두 장두 보강", 6.0)
+            exFromSets("풀업 (맨몸/어시스트)", 5, 150, "3세트 총합 횟수 누적 / 어시스트 보조 -5kg", 8.0, [
+              [0, 5, false], [0, 5, false], [0, 5, false]
+            ]),
+            exFromSets("시티드 로우", 5, 120, "12회×3셋 달성 시 +5kg 증량", 7.0, [
+              [45, 8, false], [45, 8, false], [45, 8, false]
+            ]),
+            exFromSets("바벨 로우", 5, 120, "허리 중립 유지하며 견갑 수축", 7.8, [
+              [45, 8, false], [45, 8, false], [45, 8, false]
+            ]),
+            exFromSets("사레레", 1, 75, "측면 삼각근 · 최대 20회", 3.5, [
+              [6, 15, false], [6, 15, false], [5, 12, false], [5, 12, false]
+            ]),
+            exFromSets("케레레", 1, 75, "케레레 별도 수행 · 최대 20회", 3.5, [
+              [12, 15, false], [12, 15, false]
+            ]),
+            exFromSets("덤벨 오버헤드 익스텐션", 1, 90, "삼두 장두 보강", 4.0, [
+              [16, 12, false], [16, 12, false]
+            ]),
+            exFromSets("리버스 덤벨컬", 1, 120, "상완요골근·전완 보강", 3.8, [
+              [10, 12, false], [10, 12, false], [10, 12, false]
+            ])
           ]
         },
         {
           isRest: false,
-          title: "금요일 — 가슴·등/후면 보조·복근/어깨/팔",
+          title: "금요일 — 가슴·등/후면 보조·복근/어깨/팔·유산소",
           cardio: makeCardio(),
           exercises: [
-            ex("덤벨 벤치프레스", 5, 120, 16, 10, 4, "14~16kg 구간 정자세 점진적 과부하", 10.5),
-            ex("인클라인 스미스 프레스", 5, 120, 40, 10, 3, "윗가슴 보조", 10.0),
-            ex("리버스 펙덱 플라이", 1, 75, 25, 15, 3, "후면 삼각근 타격 · 최대 20회", 5.5),
-            ex("랫풀다운", 5, 120, 45, 12, 3, "15회×3셋 달성 시 +5kg 증량", 10.0),
-            ex("케이블 크런치", 1, 75, 30, 15, 2, "케이블 크런치 별도 수행", 5.0),
-            ex("행잉 니 레그레이즈", 1, 75, 0, 12, 2, "행잉 레그레이즈 별도 수행", 5.5),
-            ex("사레레", 1, 75, 6, 15, 2, "측면 삼각근 · 최대 20회", 5.5),
-            ex("케레레", 1, 75, 12, 15, 2, "케레레 별도 수행 · 최대 20회", 5.5),
-            ex("인클라인 덤벨컬", 1, 90, 8, 12, 2, "이두 장두 보강", 6.0)
+            exFromSets("덤벨 벤치프레스", 5, 120, "14~16kg 구간 정자세 점진적 과부하", 7.0, [
+              [16, 8, false], [16, 8, false], [16, 8, false], [16, 8, false]
+            ]),
+            exFromSets("인클라인 스미스 프레스", 5, 120, "윗가슴 보조", 6.8, [
+              [30, 12, false], [30, 12, false], [30, 12, false]
+            ]),
+            exFromSets("리버스 펙덱 플라이", 5, 75, "후면 삼각근 타격 · 최대 20회", 3.5, [
+              [30, 15, false], [30, 15, false], [30, 15, false]
+            ]),
+            exFromSets("랫풀다운", 5, 120, "15회×3셋 달성 시 +5kg 증량", 6.8, [
+              [45, 10, false], [45, 10, false], [45, 10, false]
+            ]),
+            exFromSets("케이블 크런치", 1, 75, "케이블 크런치 별도 수행", 3.5, [
+              [30, 15, false], [30, 15, false]
+            ]),
+            exFromSets("행잉 니 레그레이즈", 1, 75, "행잉 레그레이즈 별도 수행", 3.8, [
+              [0, 12, false], [0, 12, false]
+            ]),
+            exFromSets("사레레", 1, 75, "측면 삼각근 · 최대 20회", 3.5, [
+              [6, 15, false], [6, 15, false], [5, 12, false], [5, 12, false]
+            ]),
+            exFromSets("케레레", 1, 75, "케레레 별도 수행 · 최대 20회", 3.5, [
+              [12, 10, false], [12, 10, false]
+            ]),
+            exFromSets("인클라인 덤벨컬", 1, 90, "이두 장두 보강", 4.0, [
+              [10, 10, false], [10, 10, false]
+            ]),
+            exFromSets("리버스 리스트컬", 5, 120, "전완 신근·손목 안정화", 3.5, [
+              [15, 15, false], [15, 15, false], [15, 15, false]
+            ])
           ]
         },
         { isRest: true, title: "토요일 — 휴식일", cardio: makeCardio(), exercises: [] },
@@ -508,6 +593,7 @@
       ? parsed.days.map(function (d, idx) {
           var fb = base.days[idx];
           var c = (d && d.cardio) || fb.cardio;
+          var cf = Number(c.calFactor);
           return {
             isRest: Boolean(d && d.isRest !== undefined ? d.isRest : fb.isRest),
             title: (d && d.title) || fb.title,
@@ -518,6 +604,7 @@
               rounds: Math.max(1, Number(c.rounds !== undefined ? c.rounds : 6) || 1),
               modSpeed: Math.max(1, Number(c.modSpeed !== undefined ? c.modSpeed : 6.5) || 6.5),
               lowSpeed: Math.max(1, Number(c.lowSpeed !== undefined ? c.lowSpeed : 3.5) || 3.5),
+              calFactor: cf >= 0.5 && cf <= 1.6 ? Number(cf.toFixed(2)) : 1.0,
               done: Boolean(c.done)
             },
             exercises: Array.isArray(d && d.exercises) ? d.exercises : fb.exercises
@@ -552,19 +639,38 @@
 
   var state = loadRoutine();
 
+  /* ACSM 경사/속도 VO2 기반 유산소 칼로리 계산식(오차 최소화)
+     - speed(km/h) -> m/min: km/h * 1000 / 60 = km/h * 16.6667
+     - grade: incline(%) / 100
+     - VO2 (mL/kg/min) = 0.1 * speed_mpm + 1.8 * speed_mpm * grade + 3.5
+     - 1 L O2 ≈ 4.85 kcal -> kcal/min = (VO2 / 1000) * bw * 4.85
+     - 인터벌 시 중/저강도 평균 VO2에 라운드 전환(가감속/심박 변동) 미세 보정 적용 */
   function calcCardioKcal(cardio, bw) {
     if (!cardio || cardio.minutes <= 0) return 0;
-    var incBonus = 1 + (Number(cardio.incline) || 0) * 0.04;
-    if (cardio.type === "interval") {
-      var avgSpeed = ((Number(cardio.modSpeed) || 6.5) + (Number(cardio.lowSpeed) || 3.5)) / 2;
-      var roundFactor = 1 + Math.min(0.25, Math.max(0, ((Number(cardio.rounds) || 6) - 4) * 0.03));
-      var kcalPerMin = (11.5 + avgSpeed * 0.65) * incBonus * roundFactor;
-      return Math.round(cardio.minutes * kcalPerMin * (bw / 71));
-    } else {
-      var speed = Number(cardio.modSpeed) || 5.5;
-      var kcalPerMinSteady = (9.5 + speed * 0.65) * incBonus;
-      return Math.round(cardio.minutes * kcalPerMinSteady * (bw / 71));
+    var grade = Math.max(0, Number(cardio.incline) || 0) / 100;
+    var weight = Number(bw) || 71;
+
+    function vo2AtKmh(kmh) {
+      var mpm = Math.max(0, Number(kmh) || 0) * (1000 / 60);
+      return 0.1 * mpm + 1.8 * mpm * grade + 3.5;
     }
+
+    var effectiveVo2;
+    var intervalBonus = 1.0;
+
+    if (cardio.type === "interval") {
+      var vMod = vo2AtKmh(cardio.modSpeed || 6.5);
+      var vLow = vo2AtKmh(cardio.lowSpeed || 3.5);
+      effectiveVo2 = (vMod + vLow) / 2;
+      var rounds = Math.max(1, Number(cardio.rounds) || 6);
+      intervalBonus = 1 + Math.min(0.08, rounds * 0.008);
+    } else {
+      effectiveVo2 = vo2AtKmh(cardio.modSpeed || 5.5);
+    }
+
+    var kcalPerMin = (effectiveVo2 / 1000) * weight * 4.85 * intervalBonus;
+    var factor = Number(cardio.calFactor) || 1.0;
+    return Math.round(cardio.minutes * kcalPerMin * factor);
   }
 
   function calcDayCalories(day) {
@@ -574,7 +680,7 @@
     var weightKcal = 0;
     (day.exercises || []).forEach(function (e) {
       var setsCount = (e.sets || []).length;
-      var basePerSet = Number(e.kcalPerSetAt71kg) || (e.step === 5 ? 11.0 : 6.0);
+      var basePerSet = Number(e.kcalPerSetAt71kg) || (e.step === 5 ? 7.5 : 4.0);
       weightKcal += setsCount * basePerSet * bwRatio;
     });
     var cardioKcal = calcCardioKcal(day.cardio, bw);
@@ -585,7 +691,6 @@
     };
   }
 
-  // 타이머
   function getTimer() {
     try {
       var raw = localStorage.getItem(TIMER_KEY);
@@ -795,7 +900,9 @@
       var rVal = Math.min(20, Math.max(1, Number(repsInp.value) || 10));
       var sVal = Math.min(10, Math.max(1, Number(setsInp.value) || 3));
       var restVal = Math.max(15, Number(restInp.value) || 120);
-      day.exercises.push(ex(exName, stVal, restVal, wVal, rVal, sVal, "사용자 추가 종목", stVal === 5 ? 11.0 : 6.0));
+      day.exercises.push(exFromSets(exName, stVal, restVal, "사용자 추가 종목", stVal === 5 ? 7.5 : 4.0,
+        Array.from({ length: sVal }, function () { return [wVal, rVal, false]; })
+      ));
       showAddForm = false;
       saveRoutine(state);
       render();
@@ -884,6 +991,11 @@
     banner.appendChild(kcalGrid);
 
     if (!day.isRest) {
+      var cap = document.createElement("div");
+      cap.className = "kcal-caption";
+      cap.textContent = "ACSM 속도·경사 산소소비식 × 체중(" + state.bodyWeight + "kg) × 기기보정(" + day.cardio.calFactor.toFixed(2) + "x)";
+      banner.appendChild(cap);
+
       var cSec = document.createElement("div");
       cSec.className = "cardio-section";
 
@@ -949,7 +1061,7 @@
       ));
 
       params.appendChild(makeParamControl(
-        "중강도 속도",
+        day.cardio.type === "interval" ? "중강도 속도" : "속도",
         day.cardio.modSpeed.toFixed(1) + "km",
         function () { day.cardio.modSpeed = Math.max(1.0, Number((day.cardio.modSpeed - 0.5).toFixed(1))); saveRoutine(state); render(); },
         function () { day.cardio.modSpeed = Math.min(18.0, Number((day.cardio.modSpeed + 0.5).toFixed(1))); saveRoutine(state); render(); }
@@ -970,6 +1082,13 @@
           function () { day.cardio.rounds = Math.min(30, day.cardio.rounds + 1); saveRoutine(state); render(); }
         ));
       }
+
+      params.appendChild(makeParamControl(
+        "기기보정",
+        day.cardio.calFactor.toFixed(2) + "x",
+        function () { day.cardio.calFactor = Math.max(0.5, Number((day.cardio.calFactor - 0.05).toFixed(2))); saveRoutine(state); render(); },
+        function () { day.cardio.calFactor = Math.min(1.6, Number((day.cardio.calFactor + 0.05).toFixed(2))); saveRoutine(state); render(); }
+      ));
 
       cSec.appendChild(params);
       banner.appendChild(cSec);
@@ -1124,87 +1243,7 @@
 
       var stepToggleBtn = document.createElement("button");
       stepToggleBtn.type = "button";
-      stepToggleBtn.className = "outline";
-      stepToggleBtn.textContent = e.step === 1 ? "고립(1kg) → 다관절(5kg)" : "다관절(5kg) → 고립(1kg)";
-      stepToggleBtn.addEventListener("click", function () {
-        e.step = e.step === 1 ? 5 : 1;
-        saveRoutine(state);
-        render();
-      });
-
-      var delSetBtn = document.createElement("button");
-      delSetBtn.type = "button";
-      delSetBtn.className = "outline";
-      delSetBtn.textContent = "-세트";
-      delSetBtn.addEventListener("click", function () {
-        if (e.sets.length > 1) { e.sets.pop(); saveRoutine(state); render(); }
-      });
-
-      var addSetBtn = document.createElement("button");
-      addSetBtn.type = "button";
-      addSetBtn.className = "outline";
-      addSetBtn.textContent = "+세트";
-      addSetBtn.addEventListener("click", function () {
-        var last = e.sets[e.sets.length - 1] || { weight: 20, reps: 10 };
-        e.sets.push({ weight: last.weight, reps: last.reps, done: false });
-        saveRoutine(state);
-        render();
-      });
-
-      foot.appendChild(stepToggleBtn);
-      foot.appendChild(delSetBtn);
-      foot.appendChild(addSetBtn);
-      card.appendChild(foot);
-
-      list.appendChild(card);
-    });
-
-    renderAddExerciseArea(day);
-  }
-
-  document.getElementById("bodyWeightInput").addEventListener("change", function (ev) {
-    var val = Number(ev.target.value);
-    if (val > 0) {
-      state.bodyWeight = val;
-      saveRoutine(state);
-      render();
-    }
-  });
-
-  document.getElementById("btnNotify").addEventListener("click", function () {
-    if ("Notification" in window) {
-      Notification.requestPermission();
-    }
-  });
-
-  document.querySelectorAll("[data-sec]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      startTimer(Number(b.getAttribute("data-sec")), b.getAttribute("data-label"));
-    });
-  });
-
-  document.getElementById("btnAdd15").addEventListener("click", function () {
-    var t = getTimer();
-    var base = t ? Math.max(Date.now(), t.endTime) : Date.now();
-    setTimer({ endTime: base + 15000, label: t ? t.label : "휴식 중", notified: false });
-    tick();
-    if (!timerId) timerId = setInterval(tick, 250);
-  });
-
-  document.getElementById("btnClearTimer").addEventListener("click", function () {
-    setTimer(null);
-    if (timerId) { clearInterval(timerId); timerId = null; }
-    document.getElementById("timerDisplay").classList.remove("finished");
-    document.getElementById("timerDisplay").textContent = "02:00";
-    document.getElementById("timerSubLabel").textContent = "휴식 타이머 대기 중";
-  });
-
-  render();
-  if (getTimer()) {
-    tick();
-    timerId = setInterval(tick, 250);
-  }
-})();
-</script>
-</body>
+      stepToggleBtn.className = "
+      
+      </body>
 </html>
