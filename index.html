@@ -13,7 +13,6 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --primary: #3b82f6;
-      --primary-hover: #2563eb;
       --success: #10b981;
       --warning: #f59e0b;
       --danger: #ef4444;
@@ -34,10 +33,10 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(15, 23, 42, 0.94);
+      background: rgba(15, 23, 42, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 12px 14px;
     }
 
     .header-top {
@@ -46,34 +45,34 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
     h1 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       margin: 0;
       font-weight: 700;
-      letter-spacing: -0.02em;
     }
 
     .header-actions {
       display: flex;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     button {
       border: none;
       border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 0.8rem;
+      padding: 7px 10px;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       color: var(--text);
       background: var(--card-sub);
-      transition: transform 0.08s ease, background 0.15s ease;
     }
     button:active { transform: scale(0.97); }
     button.primary { background: var(--primary); }
-    button.success { background: var(--success); color: #06281e; }
+    button.success { background: var(--success); color: #052e16; }
     button.warning { background: var(--warning); color: #271702; }
     button.danger { background: var(--danger); }
     button.outline {
@@ -82,7 +81,6 @@
       color: var(--muted);
     }
 
-    /* 7일 요일 탭 */
     .day-tabs {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -101,7 +99,7 @@
     }
     .day-tab.active {
       border-color: var(--primary);
-      background: rgba(59, 130, 246, 0.18);
+      background: rgba(59, 130, 246, 0.2);
     }
     .day-tab .dot {
       width: 6px;
@@ -118,23 +116,37 @@
     .container {
       max-width: 640px;
       margin: 0 auto;
-      padding: 14px 14px 0;
+      padding: 14px;
     }
 
-    /* 요일 상태 카드 */
+    .notice-box {
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: #dbeafe;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .notice-box.show { display: flex; }
+
     .day-banner {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .day-banner-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -143,21 +155,14 @@
       border: none;
       border-bottom: 1px dashed var(--border);
       color: var(--text);
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
-      padding: 2px 4px;
+      padding: 4px 2px;
       width: 100%;
       margin-top: 8px;
     }
-    .day-title-input:focus {
-      outline: none;
-      border-bottom-color: var(--primary);
-    }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
       font-size: 0.72rem;
       font-weight: 700;
       padding: 3px 8px;
@@ -170,7 +175,6 @@
       color: var(--muted);
     }
 
-    /* 운동 카드 */
     .exercise-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -188,9 +192,9 @@
     }
 
     .ex-name {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
-      margin: 0 0 4px 0;
+      margin: 0 0 6px 0;
     }
 
     .ex-meta {
@@ -224,7 +228,7 @@
     }
 
     .rest-pill {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       padding: 4px 8px;
       border-radius: 8px;
       background: rgba(245, 158, 11, 0.16);
@@ -232,10 +236,9 @@
       border: 1px solid rgba(245, 158, 11, 0.35);
     }
 
-    /* 세트 테이블 */
     .set-row {
       display: grid;
-      grid-template-columns: 34px 1fr 1fr 44px;
+      grid-template-columns: 34px 1fr 1fr 42px;
       gap: 6px;
       align-items: center;
       padding: 6px 0;
@@ -260,21 +263,19 @@
     }
     .stepper button {
       border-radius: 0;
-      padding: 7px 9px;
+      padding: 7px 8px;
       background: transparent;
       font-size: 0.9rem;
-      color: var(--text);
     }
     .stepper span {
       flex: 1;
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      white-space: nowrap;
     }
 
     .check-btn {
-      width: 38px;
+      width: 36px;
       height: 34px;
       border-radius: 9px;
       background: var(--card-sub);
@@ -282,7 +283,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
       margin-left: auto;
     }
     .check-btn.done {
@@ -303,11 +303,10 @@
     }
 
     .note-text {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
-    /* 하단 고정 휴식 타이머 바 */
     .timer-bar {
       position: fixed;
       bottom: 0;
@@ -317,7 +316,6 @@
       background: rgba(15, 23, 42, 0.97);
       border-top: 1px solid var(--border);
       padding: 10px 14px;
-      backdrop-filter: blur(12px);
     }
 
     .timer-inner {
@@ -330,18 +328,13 @@
     }
 
     .timer-display {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: #fbbf24;
     }
     .timer-display.finished {
       color: var(--success);
-      animation: pulse 0.9s infinite alternate;
-    }
-    @keyframes pulse {
-      from { opacity: 0.65; }
-      to { opacity: 1; }
     }
 
     .timer-label {
@@ -356,13 +349,12 @@
       justify-content: flex-end;
     }
 
-    /* 모달 */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(2, 6, 23, 0.8);
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -374,19 +366,17 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       padding: 18px;
       max-height: 86vh;
       overflow-y: auto;
     }
     .modal h2 {
-      margin: 0 0 12px 0;
-      font-size: 1.02rem;
+      margin: 0 0 10px 0;
+      font-size: 1rem;
     }
 
-    .field {
-      margin-bottom: 11px;
-    }
+    .field { margin-bottom: 10px; }
     .field label {
       display: block;
       font-size: 0.78rem;
@@ -400,12 +390,21 @@
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+    }
+
+    .scan-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
     }
 
     .rest-screen {
       text-align: center;
-      padding: 36px 16px;
+      padding: 32px 16px;
       background: var(--card);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
@@ -418,20 +417,24 @@
   <div class="header-top">
     <h1>점진적 과부하 트래커</h1>
     <div class="header-actions">
-      <button onclick="openPresetModal()" class="outline">프리셋</button>
-      <button onclick="openBackupModal()" class="outline">백업/복원</button>
-      <button onclick="requestNotifyPermission()" id="notifBtn" class="outline">알림 켜기</button>
+      <button type="button" onclick="openScanModal()" class="warning">기존 기록 찾기</button>
+      <button type="button" onclick="openPresetModal()" class="outline">프리셋</button>
+      <button type="button" onclick="openBackupModal()" class="outline">백업/복원</button>
+      <button type="button" onclick="requestNotifyPermission()" id="notifBtn" class="outline">알림 켜기</button>
     </div>
   </div>
   <div class="day-tabs" id="dayTabs"></div>
 </header>
 
 <div class="container">
+  <div class="notice-box" id="noticeBox">
+    <span id="noticeText"></span>
+    <button type="button" onclick="hideNotice()" class="outline" style="padding:4px 8px; font-size:0.72rem;">닫기</button>
+  </div>
   <div class="day-banner" id="dayBanner"></div>
   <div id="exerciseList"></div>
 </div>
 
-<!-- 하단 고정 백그라운드 대응 휴식 타이머 -->
 <div class="timer-bar">
   <div class="timer-inner">
     <div>
@@ -439,11 +442,25 @@
       <div class="timer-display" id="timerDisplay">02:00</div>
     </div>
     <div class="timer-controls">
-      <button onclick="startRestTimer(75, '고립 추천 휴식')">75초</button>
-      <button onclick="startRestTimer(120, '보조 추천 휴식')">2분</button>
-      <button onclick="startRestTimer(150, '다관절 추천 휴식')">2분30</button>
-      <button onclick="adjustTimer(15)">+15s</button>
-      <button onclick="stopRestTimer()" class="danger">정지</button>
+      <button type="button" onclick="startRestTimer(75, '고립 추천 휴식')">75초</button>
+      <button type="button" onclick="startRestTimer(120, '보조 추천 휴식')">2분</button>
+      <button type="button" onclick="startRestTimer(150, '다관절 추천 휴식')">2분30</button>
+      <button type="button" onclick="adjustTimer(15)">+15s</button>
+      <button type="button" onclick="stopRestTimer()" class="danger">정지</button>
+    </div>
+  </div>
+</div>
+
+<!-- 기존 기록 스캔 모달 -->
+<div class="modal-backdrop" id="scanModal">
+  <div class="modal">
+    <h2>브라우저 저장소(localStorage) 스캔</h2>
+    <p style="font-size:0.78rem; color:var(--muted); margin-top:0;">
+      현재 접속 주소/파일 경로의 localStorage에 저장된 키들을 검사합니다.
+    </p>
+    <div id="scanResultsWrap"></div>
+    <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+      <button type="button" onclick="closeModal('scanModal')" class="outline">닫기</button>
     </div>
   </div>
 </div>
@@ -474,20 +491,20 @@
       </select>
     </div>
     <div class="field">
-      <label>시작 무게 (kg) & 목표 횟수</label>
+      <label>시작 무게 (kg) · 목표 횟수 · 세트 수</label>
       <div style="display:flex; gap:8px;">
         <input type="number" id="newExWeight" value="20" step="0.5" placeholder="무게(kg)" />
-        <input type="number" id="newExReps" value="10" min="1" max="30" placeholder="목표 횟수" />
-        <input type="number" id="newExSets" value="3" min="1" max="8" placeholder="세트 수" />
+        <input type="number" id="newExReps" value="10" min="1" max="50" placeholder="목표 횟수" />
+        <input type="number" id="newExSets" value="3" min="1" max="10" placeholder="세트 수" />
       </div>
     </div>
     <div class="field">
-      <label>메모 / 자세 큐잉</label>
-      <input type="text" id="newExNote" placeholder="예: RIR 1~2 유지, 12회 달성 시 증량" />
+      <label>메모</label>
+      <input type="text" id="newExNote" placeholder="예: RIR 1~2 유지" />
     </div>
     <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
-      <button onclick="closeModal('addModal')" class="outline">취소</button>
-      <button onclick="saveNewExercise()" class="primary">추가하기</button>
+      <button type="button" onclick="closeModal('addModal')" class="outline">취소</button>
+      <button type="button" onclick="saveNewExercise()" class="primary">추가하기</button>
     </div>
   </div>
 </div>
@@ -496,21 +513,18 @@
 <div class="modal-backdrop" id="presetModal">
   <div class="modal">
     <h2>분할 프리셋 적용</h2>
-    <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">
-      기존 기록을 백업한 뒤 원하는 분할 구조를 불러올 수 있습니다.
-    </p>
     <div style="display:flex; flex-direction:column; gap:8px;">
-      <button onclick="applyPreset('4day')" class="primary" style="text-align:left; padding:12px;">
+      <button type="button" onclick="applyPreset('4day')" class="primary" style="text-align:left; padding:12px;">
         <div>주 4일 축분할 (현재 감량기 루틴)</div>
         <div style="font-size:0.74rem; opacity:0.85; font-weight:400;">월·화·목·금 운동 / 수·토·일 휴식</div>
       </button>
-      <button onclick="applyPreset('5day')" class="success" style="text-align:left; padding:12px;">
+      <button type="button" onclick="applyPreset('5day')" class="success" style="text-align:left; padding:12px;">
         <div>주 5일 축분할 (체지방 15% 달성 후)</div>
-        <div style="font-size:0.74rem; opacity:0.85; font-weight:400;">월·화·수·금·토 운동(어깨·등 1·2순위) / 목·일 휴식</div>
+        <div style="font-size:0.74rem; opacity:0.85; font-weight:400;">월·화·수·금·토 운동 / 목·일 휴식</div>
       </button>
     </div>
     <div style="display:flex; justify-content:flex-end; margin-top:14px;">
-      <button onclick="closeModal('presetModal')" class="outline">닫기</button>
+      <button type="button" onclick="closeModal('presetModal')" class="outline">닫기</button>
     </div>
   </div>
 </div>
@@ -520,59 +534,49 @@
   <div class="modal">
     <h2>데이터 영구 보존 & 백업/복원</h2>
     <p style="font-size:0.78rem; color:var(--muted); margin-top:0;">
-      고정 스토리지 키를 사용하므로 HTML 코드를 새 버전으로 교체해도 기존 데이터가 자동 유지됩니다. 다른 기기로 옮길 때 아래 JSON을 복사·붙여넣기 하세요.
+      코드를 수정·교체해도 아래 영구 키에 저장된 기록이 유지됩니다. JSON을 복사해 두거나 붙여넣고 복원할 수 있습니다.
     </p>
     <div class="field">
-      <textarea id="backupJsonArea" rows="7" placeholder="백업 JSON 데이터"></textarea>
+      <textarea id="backupJsonArea" rows="7" placeholder="여기에 백업 JSON을 붙여넣고 '붙여넣은 데이터 복원'을 누르세요."></textarea>
     </div>
     <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-      <button onclick="copyBackupJson()" class="primary">전체 복사</button>
-      <button onclick="restoreBackupJson()" class="warning">붙여넣은 데이터 복원</button>
-      <button onclick="closeModal('backupModal')" class="outline">닫기</button>
+      <button type="button" onclick="copyBackupJson()" class="primary">전체 복사</button>
+      <button type="button" onclick="restoreBackupJson()" class="warning">붙여넣은 데이터 복원</button>
+      <button type="button" onclick="closeModal('backupModal')" class="outline">닫기</button>
     </div>
   </div>
 </div>
 
 <script>
-  // =========================================================================
-  // 1. 코드를 수정/업데이트해도 기존 기록이 유지되는 고정 영구 스토리지 키
-  // =========================================================================
+(function () {
   const PERSISTENT_STORAGE_KEY = "PROGRESSIVE_OVERLOAD_TRACKER_PERMANENT_DB_V1";
   const TIMER_STORAGE_KEY = "PROGRESSIVE_OVERLOAD_TRACKER_ACTIVE_TIMER_V1";
-
   const DAY_NAMES = ["월", "화", "수", "목", "금", "토", "일"];
 
-  // 운동명 기반 추천 휴식 시간 자동 판별기
+  let noticeMessage = "";
+  let scannedItems = [];
+  let timerInterval = null;
+
   function getRecommendedRestByTitle(name, step) {
-    const n = (name || "").toLowerCase();
-    if (n.includes("벤치") || n.includes("스쿼트") || n.includes("데드") || n.includes("풀업") || n.includes("바벨 로우")) {
-      return 150; // 고중량 다관절 2분 30초
-    }
-    if (n.includes("프레스") || n.includes("로우") || n.includes("랫풀") || n.includes("암풀다운")) {
-      return 120; // 일반 다관절/보조 2분
-    }
-    if (n.includes("플라이") || n.includes("푸쉬다운") || n.includes("익스텐션") || n.includes("컬") || n.includes("카프")) {
-      return 90;  // 케이블/머신 보조 1분 30초
-    }
-    if (n.includes("사레레") || n.includes("케레레") || n.includes("레이즈") || n.includes("리버스 펙덱") || n.includes("크런치") || n.includes("레그레이즈")) {
-      return 75;  // 고립/어깨/복근 1분 15초
-    }
+    const n = String(name || "").toLowerCase();
+    if (n.includes("벤치") || n.includes("스쿼트") || n.includes("데드") || n.includes("풀업") || n.includes("바벨 로우")) return 150;
+    if (n.includes("프레스") || n.includes("로우") || n.includes("랫풀") || n.includes("암풀다운")) return 120;
+    if (n.includes("플라이") || n.includes("푸쉬다운") || n.includes("익스텐션") || n.includes("컬") || n.includes("카프")) return 90;
+    if (n.includes("사레레") || n.includes("케레레") || n.includes("레이즈") || n.includes("리버스 펙덱") || n.includes("크런치") || n.includes("레그레이즈")) return 75;
     return step === 1 ? 75 : 120;
   }
 
-  function createExercise(name, step, restSec, weight, reps, setsCount, note = "") {
-    const sets = Array.from({ length: setsCount }, () => ({
-      weight,
-      reps,
-      done: false
-    }));
+  function createExercise(name, step, restSec, weight, reps, setsCount, note) {
+    const count = Math.max(1, Number(setsCount) || 3);
+    const w = Number(weight) || 0;
+    const r = Math.max(1, Number(reps) || 10);
     return {
       id: "ex_" + Math.random().toString(36).slice(2, 10),
-      name,
-      step, // 1 (고립) 또는 5 (다관절)
-      restSec: restSec || getRecommendedRestByTitle(name, step),
-      note,
-      sets
+      name: String(name || "운동 종목"),
+      step: Number(step) === 1 ? 1 : 5,
+      restSec: Number(restSec) || getRecommendedRestByTitle(name, step),
+      note: String(note || ""),
+      sets: Array.from({ length: count }, () => ({ weight: w, reps: r, done: false }))
     };
   }
 
@@ -642,7 +646,6 @@
       };
     }
 
-    // 기본: 주 4일 축분할 (월·화·목·금 운동 / 수·토·일 휴식)
     return {
       selectedDay: 0,
       autoStartTimer: true,
@@ -704,155 +707,205 @@
     };
   }
 
-  // =========================================================================
-  // 2. 데이터 로드 및 마이그레이션 (기존 기록 보존)
-  // =========================================================================
-  let state = loadState();
+  function normalizeCandidateData(parsed) {
+    if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.days) || parsed.days.length === 0) {
+      return null;
+    }
+    const base = buildPresetData("4day");
+    const days = Array.from({ length: 7 }, (_, idx) => {
+      const src = parsed.days[idx] || base.days[idx] || { isRest: false, title: DAY_NAMES[idx] + "요일", exercises: [] };
+      const rawEx = Array.isArray(src.exercises) ? src.exercises : Array.isArray(src.items) ? src.items : [];
+      const exercises = rawEx.map((ex) => {
+        const name = ex.name || ex.label || ex.title || "운동 종목";
+        const step = Number(ex.step) === 1 || Number(ex.increment) === 1 ? 1 : 5;
+        const restSec = Number(ex.restSec || ex.rest || ex.restTime) || getRecommendedRestByTitle(name, step);
+        const rawSets = Array.isArray(ex.sets) && ex.sets.length
+          ? ex.sets
+          : Array.from({ length: Math.max(1, Number(ex.setCount || ex.setsCount || 3)) }, () => ({
+              weight: Number(ex.weight) || 0,
+              reps: Number(ex.reps) || 10,
+              done: false
+            }));
+        const sets = rawSets.map((s) => ({
+          weight: Number(s && (s.weight ?? s.kg ?? ex.weight ?? 0)) || 0,
+          reps: Math.max(1, Number(s && (s.reps ?? s.count ?? ex.reps ?? 10)) || 10),
+          done: Boolean(s && (s.done ?? s.checked ?? s.completed ?? false))
+        }));
+        return {
+          id: ex.id || "ex_" + Math.random().toString(36).slice(2, 10),
+          name: String(name),
+          step,
+          restSec,
+          note: String(ex.note || ex.memo || ""),
+          sets
+        };
+      });
+      return {
+        isRest: Boolean(src.isRest !== undefined ? src.isRest : src.rest),
+        title: String(src.title || src.name || base.days[idx].title),
+        exercises
+      };
+    });
 
-  function loadState() {
+    return {
+      selectedDay: Math.min(6, Math.max(0, Number(parsed.selectedDay) || 0)),
+      autoStartTimer: parsed.autoStartTimer !== undefined ? Boolean(parsed.autoStartTimer) : true,
+      days
+    };
+  }
+
+  function scanStorageKeys() {
+    const list = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key || key === PERSISTENT_STORAGE_KEY || key === TIMER_STORAGE_KEY) continue;
+        const raw = localStorage.getItem(key) || "";
+        let normalized = null;
+        try {
+          normalized = normalizeCandidateData(JSON.parse(raw));
+        } catch (e) {}
+        list.push({ key, raw, normalized });
+      }
+    } catch (e) {}
+    return list;
+  }
+
+  function saveState(nextData) {
+    currentState = nextData;
+    try {
+      localStorage.setItem(PERSISTENT_STORAGE_KEY, JSON.stringify(currentState));
+    } catch (e) {}
+  }
+
+  function loadInitialState() {
     try {
       const raw = localStorage.getItem(PERSISTENT_STORAGE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.days) && parsed.days.length === 7) {
-          return parsed;
-        }
+        const normalized = normalizeCandidateData(JSON.parse(raw));
+        if (normalized) return normalized;
       }
-    } catch (e) {
-      console.error("Storage load error:", e);
+    } catch (e) {}
+
+    const legacy = scanStorageKeys().filter((x) => x.normalized);
+    if (legacy.length > 0) {
+      noticeMessage = `이전 키("${legacy[0].key}")의 데이터를 자동으로 불러왔습니다.`;
+      return legacy[0].normalized;
     }
-    const init = buildPresetData("4day");
-    saveState(init);
-    return init;
+
+    return buildPresetData("4day");
   }
 
-  function saveState(nextState = state) {
-    state = nextState;
-    try {
-      localStorage.setItem(PERSISTENT_STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {
-      console.error("Storage save error:", e);
-    }
-  }
+  let currentState = loadInitialState();
+  saveState(currentState);
 
-  // =========================================================================
-  // 3. 백그라운드에서도 정확하게 흘러가는 휴식 타이머 + 완료 알림
-  // =========================================================================
-  let timerInterval = null;
-
-  function getTimerState() {
+  // 타이머
+  function getTimerObj() {
     try {
       const raw = localStorage.getItem(TIMER_STORAGE_KEY);
       return raw ? JSON.parse(raw) : null;
-    } catch {
+    } catch (e) {
       return null;
     }
   }
 
-  function setTimerState(obj) {
-    if (!obj) localStorage.removeItem(TIMER_STORAGE_KEY);
-    else localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(obj));
+  function setTimerObj(obj) {
+    try {
+      if (!obj) localStorage.removeItem(TIMER_STORAGE_KEY);
+      else localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(obj));
+    } catch (e) {}
   }
 
-  function startRestTimer(seconds, label = "휴식 중") {
-    const endTime = Date.now() + seconds * 1000;
-    setTimerState({ endTime, label, notified: false });
-    document.getElementById("timerDisplay").classList.remove("finished");
-    tickTimer();
-    if (!timerInterval) {
-      timerInterval = setInterval(tickTimer, 250);
+  function formatMMSS(sec) {
+    const s = Math.max(0, Math.ceil(sec));
+    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }
+
+  function triggerAlert(label) {
+    if ("vibrate" in navigator) {
+      try { navigator.vibrate([250, 120, 250, 120, 400]); } catch (e) {}
     }
-  }
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        const ctx = new AudioCtx();
+        [0, 0.22, 0.44].forEach((offset, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = idx === 2 ? 1046.5 : 880;
+          gain.gain.setValueAtTime(0.22, ctx.currentTime + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + offset);
+          osc.stop(ctx.currentTime + offset + 0.19);
+        });
+      }
+    } catch (e) {}
 
-  function adjustTimer(deltaSec) {
-    const t = getTimerState();
-    if (!t) {
-      startRestTimer(Math.max(15, 60 + deltaSec), "휴식 중");
-      return;
+    if ("Notification" in window && Notification.permission === "granted") {
+      try {
+        new Notification("휴식 완료! 다음 세트를 시작하세요", {
+          body: `${label} 시간이 종료되었습니다.`
+        });
+      } catch (e) {}
     }
-    const base = Math.max(Date.now(), t.endTime);
-    t.endTime = base + deltaSec * 1000;
-    t.notified = false;
-    setTimerState(t);
-    document.getElementById("timerDisplay").classList.remove("finished");
-    tickTimer();
-  }
-
-  function stopRestTimer() {
-    setTimerState(null);
-    if (timerInterval) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-    }
-    const disp = document.getElementById("timerDisplay");
-    disp.classList.remove("finished");
-    disp.textContent = "02:00";
-    document.getElementById("timerSubLabel").textContent = "휴식 타이머 대기 중";
-  }
-
-  function formatMMSS(totalSec) {
-    const s = Math.max(0, Math.ceil(totalSec));
-    const m = Math.floor(s / 60);
-    const r = s % 60;
-    return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
   }
 
   function tickTimer() {
-    const t = getTimerState();
+    const t = getTimerObj();
     const disp = document.getElementById("timerDisplay");
     const sub = document.getElementById("timerSubLabel");
+    if (!t || !disp || !sub) return;
 
-    if (!t) return;
-
-    const remainingMs = t.endTime - Date.now();
-    if (remainingMs > 0) {
-      disp.textContent = formatMMSS(remainingMs / 1000);
+    const remMs = t.endTime - Date.now();
+    if (remMs > 0) {
+      disp.classList.remove("finished");
+      disp.textContent = formatMMSS(remMs / 1000);
       sub.textContent = `${t.label} (백그라운드 유지 중)`;
     } else {
       disp.textContent = "00:00";
       disp.classList.add("finished");
-      sub.textContent = `✅ ${t.label} 완료! 다음 세트 시작`;
+      sub.textContent = `✅ ${t.label} 완료`;
       if (!t.notified) {
         t.notified = true;
-        setTimerState(t);
-        triggerRestCompleteAlert(t.label);
+        setTimerObj(t);
+        triggerAlert(t.label);
       }
     }
   }
 
-  // 소리 + 진동 + 시스템 알림
-  function triggerRestCompleteAlert(label) {
-    // 1. 모바일 진동
-    if ("vibrate" in navigator) {
-      navigator.vibrate([250, 120, 250, 120, 400]);
-    }
-    // 2. 비프음 (외부 음원 파일 없이 Web Audio API로 즉시 재생)
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      [0, 0.22, 0.44].forEach((offset, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = idx === 2 ? 1046.5 : 880;
-        gain.gain.setValueAtTime(0.22, ctx.currentTime + offset);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.18);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(ctx.currentTime + offset);
-        osc.stop(ctx.currentTime + offset + 0.19);
-      });
-    } catch (e) {}
+  window.startRestTimer = function (seconds, label) {
+    setTimerObj({ endTime: Date.now() + seconds * 1000, label: label || "휴식 중", notified: false });
+    tickTimer();
+    if (!timerInterval) timerInterval = setInterval(tickTimer, 250);
+  };
 
-    // 3. 브라우저 푸시 알림
-    if ("Notification" in window && Notification.permission === "granted") {
-      new Notification("휴식 완료! 다음 세트를 시작하세요", {
-        body: `${label} 시간이 종료되었습니다.`,
-        tag: "rest-timer-done"
-      });
+  window.adjustTimer = function (deltaSec) {
+    const t = getTimerObj();
+    if (!t) {
+      window.startRestTimer(Math.max(15, 60 + deltaSec), "휴식 중");
+      return;
     }
-  }
+    t.endTime = Math.max(Date.now(), t.endTime) + deltaSec * 1000;
+    t.notified = false;
+    setTimerObj(t);
+    tickTimer();
+  };
 
-  function requestNotifyPermission() {
+  window.stopRestTimer = function () {
+    setTimerObj(null);
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    document.getElementById("timerDisplay").classList.remove("finished");
+    document.getElementById("timerDisplay").textContent = "02:00";
+    document.getElementById("timerSubLabel").textContent = "휴식 타이머 대기 중";
+  };
+
+  window.requestNotifyPermission = function () {
     if (!("Notification" in window)) {
       alert("이 브라우저는 시스템 알림을 지원하지 않습니다. 완료 시 비프음과 진동으로 알려드립니다.");
       return;
@@ -860,13 +913,14 @@
     Notification.requestPermission().then((perm) => {
       updateNotifyBtn();
       if (perm === "granted") {
-        new Notification("알림 설정 완료", { body: "휴식 시간이 끝나면 알림과 소리로 알려드립니다." });
+        new Notification("알림 설정 완료", { body: "휴식 종료 시 알림이 울립니다." });
       }
     });
-  }
+  };
 
   function updateNotifyBtn() {
     const btn = document.getElementById("notifBtn");
+    if (!btn) return;
     if (!("Notification" in window)) {
       btn.textContent = "소리/진동";
       return;
@@ -878,75 +932,74 @@
     }
   }
 
-  // 백그라운드 복귀 시 즉시 동기화
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) tickTimer();
   });
 
-  // =========================================================================
-  // 4. UI 렌더링 & 상호작용
-  // =========================================================================
+  // 렌더링
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatRestLabel(sec) {
+    if (sec % 60 === 0) return `${sec / 60}분`;
+    if (sec > 60) return `${Math.floor(sec / 60)}분 ${sec % 60}초`;
+    return `${sec}초`;
+  }
+
+  window.hideNotice = function () {
+    noticeMessage = "";
+    document.getElementById("noticeBox").classList.remove("show");
+  };
+
   function render() {
-    renderDayTabs();
-    renderDayBanner();
-    renderExercises();
-  }
+    const box = document.getElementById("noticeBox");
+    if (noticeMessage) {
+      document.getElementById("noticeText").textContent = noticeMessage;
+      box.classList.add("show");
+    } else {
+      box.classList.remove("show");
+    }
 
-  function renderDayTabs() {
-    const wrap = document.getElementById("dayTabs");
-    wrap.innerHTML = "";
-    state.days.forEach((day, idx) => {
-      const btn = document.createElement("button");
-      btn.className = "day-tab" + (state.selectedDay === idx ? " active" : "") + (day.isRest ? " rest" : "");
-      btn.innerHTML = `
+    const tabs = document.getElementById("dayTabs");
+    tabs.innerHTML = currentState.days.map((d, idx) => `
+      <button type="button" class="day-tab ${currentState.selectedDay === idx ? "active" : ""} ${d.isRest ? "rest" : ""}" onclick="selectDay(${idx})">
         <span>${DAY_NAMES[idx]}</span>
-        <span style="font-size:0.65rem; color:var(--muted); margin-top:2px;">${day.isRest ? "휴식" : "운동"}</span>
+        <span style="font-size:0.65rem; color:var(--muted); margin-top:2px;">${d.isRest ? "휴식" : "운동"}</span>
         <span class="dot"></span>
-      `;
-      btn.onclick = () => {
-        state.selectedDay = idx;
-        saveState();
-        render();
-      };
-      wrap.appendChild(btn);
-    });
-  }
+      </button>
+    `).join("");
 
-  function renderDayBanner() {
-    const day = state.days[state.selectedDay];
-    const banner = document.getElementById("dayBanner");
-    banner.innerHTML = `
+    const day = currentState.days[currentState.selectedDay];
+    document.getElementById("dayBanner").innerHTML = `
       <div class="day-banner-row">
         <div style="display:flex; align-items:center; gap:8px;">
-          <strong>${DAY_NAMES[state.selectedDay]}요일</strong>
+          <strong>${DAY_NAMES[currentState.selectedDay]}요일</strong>
           <span class="badge ${day.isRest ? "rest" : ""}">${day.isRest ? "휴식일" : "운동일"}</span>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button onclick="toggleDayRest()" class="${day.isRest ? "primary" : "outline"}">
-            ${day.isRest ? "운동일로 전환" : "휴식일로 전환"}
+          <button type="button" onclick="toggleDayRest()" class="${day.isRest ? "primary" : "outline"}">
+            ${day.isRest ? "운동일로 변경" : "휴식일로 변경"}
           </button>
-          ${!day.isRest ? `<button onclick="resetTodayChecks()" class="outline">체크 초기화</button>` : ""}
-          ${!day.isRest ? `<button onclick="openAddModal()" class="primary">+ 종목 추가</button>` : ""}
+          ${!day.isRest ? `<button type="button" onclick="resetChecks()" class="outline">체크 초기화</button>` : ""}
+          ${!day.isRest ? `<button type="button" onclick="openAddModal()" class="primary">+ 종목 추가</button>` : ""}
         </div>
       </div>
-      <input class="day-title-input" value="${escapeHtml(day.title)}"
-        onchange="updateDayTitle(this.value)" placeholder="요일 분할 제목 입력" />
+      <input type="text" class="day-title-input" value="${escapeHtml(day.title)}" onchange="updateDayTitle(this.value)" placeholder="요일 분할 메모" />
     `;
-  }
 
-  function renderExercises() {
-    const day = state.days[state.selectedDay];
     const list = document.getElementById("exerciseList");
-
     if (day.isRest) {
       list.innerHTML = `
         <div class="rest-screen">
-          <div style="font-size:1.6rem; margin-bottom:8px;">🛌</div>
-          <div style="font-weight:700; margin-bottom:6px;">${DAY_NAMES[state.selectedDay]}요일은 휴식일입니다</div>
-          <div style="font-size:0.82rem; color:var(--muted); margin-bottom:14px;">
-            근육 합성 및 중추신경 회복 시간입니다. 운동이 필요하면 상단 버튼으로 언제든 운동일로 바꿀 수 있습니다.
-          </div>
-          <button onclick="toggleDayRest()" class="primary">이 요일을 운동일로 변경</button>
+          <div style="font-size:1.5rem; margin-bottom:6px;">🛌</div>
+          <div style="font-weight:700; margin-bottom:6px;">${DAY_NAMES[currentState.selectedDay]}요일 휴식일</div>
+          <div style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">운동이 필요하면 운동일로 변경 버튼을 누르세요.</div>
+          <button type="button" onclick="toggleDayRest()" class="primary">운동일로 변경</button>
         </div>
       `;
       return;
@@ -955,8 +1008,8 @@
     if (!day.exercises.length) {
       list.innerHTML = `
         <div class="rest-screen">
-          <div style="font-weight:700; margin-bottom:8px;">등록된 운동 종목이 없습니다</div>
-          <button onclick="openAddModal()" class="primary">+ 첫 종목 추가하기</button>
+          <div style="font-weight:700; margin-bottom:8px;">등록된 종목이 없습니다.</div>
+          <button type="button" onclick="openAddModal()" class="primary">+ 종목 추가</button>
         </div>
       `;
       return;
@@ -968,166 +1021,196 @@
           <div>
             <h3 class="ex-name">${escapeHtml(ex.name)}</h3>
             <div class="ex-meta">
-              <!-- 고립 1kg / 다관절 5kg 원클릭 선택 토글 -->
-              <div class="step-toggle" title="증량 단위 전환">
-                <button class="${ex.step === 1 ? "active-iso" : ""}" onclick="setExerciseStep(${exIdx}, 1)">고립 1kg</button>
-                <button class="${ex.step === 5 ? "active-comp" : ""}" onclick="setExerciseStep(${exIdx}, 5)">다관절 5kg</button>
+              <div class="step-toggle">
+                <button type="button" class="${ex.step === 1 ? "active-iso" : ""}" onclick="setStep(${exIdx}, 1)">고립 1kg</button>
+                <button type="button" class="${ex.step === 5 ? "active-comp" : ""}" onclick="setStep(${exIdx}, 5)">다관절 5kg</button>
               </div>
-              <!-- 운동별 추천 휴식 시간 표시 및 즉시 시작 -->
-              <button class="rest-pill" onclick="startRestTimer(${ex.restSec}, '${escapeHtml(ex.name)} 추천 휴식')">
+              <button type="button" class="rest-pill" onclick="startRestTimer(${ex.restSec}, '${escapeHtml(ex.name)} 추천 휴식')">
                 ⏱ 추천 휴식 ${formatRestLabel(ex.restSec)}
               </button>
             </div>
           </div>
-          <button onclick="deleteExercise(${exIdx})" class="outline" style="padding:4px 8px; font-size:0.72rem;">삭제</button>
+          <button type="button" onclick="deleteExercise(${exIdx})" class="outline" style="padding:4px 8px; font-size:0.72rem;">삭제</button>
         </div>
-
         <div>
           ${ex.sets.map((s, sIdx) => `
             <div class="set-row">
               <div class="set-num">${sIdx + 1}셋</div>
               <div class="stepper">
-                <button onclick="changeWeight(${exIdx}, ${sIdx}, -${ex.step})">-${ex.step}</button>
+                <button type="button" onclick="changeWeight(${exIdx}, ${sIdx}, -${ex.step})">-${ex.step}</button>
                 <span>${s.weight}kg</span>
-                <button onclick="changeWeight(${exIdx}, ${sIdx}, ${ex.step})">+${ex.step}</button>
+                <button type="button" onclick="changeWeight(${exIdx}, ${sIdx}, ${ex.step})">+${ex.step}</button>
               </div>
               <div class="stepper">
-                <button onclick="changeReps(${exIdx}, ${sIdx}, -1)">-</button>
+                <button type="button" onclick="changeReps(${exIdx}, ${sIdx}, -1)">-</button>
                 <span>${s.reps}회</span>
-                <button onclick="changeReps(${exIdx}, ${sIdx}, 1)">+</button>
+                <button type="button" onclick="changeReps(${exIdx}, ${sIdx}, 1)">+</button>
               </div>
-              <button class="check-btn ${s.done ? "done" : ""}" onclick="toggleSetDone(${exIdx}, ${sIdx})">
+              <button type="button" class="check-btn ${s.done ? "done" : ""}" onclick="toggleSetDone(${exIdx}, ${sIdx})">
                 ${s.done ? "✓" : ""}
               </button>
             </div>
           `).join("")}
         </div>
-
         <div class="ex-footer">
-          <span class="note-text">${escapeHtml(ex.note || "")}</span>
+          <span class="note-text">${escapeHtml(ex.note)}</span>
           <div style="display:flex; gap:5px; align-items:center;">
-            <select onchange="changeExerciseRest(${exIdx}, Number(this.value))"
-              style="background:var(--bg); color:var(--muted); border:1px solid var(--border); border-radius:7px; padding:4px 6px; font-size:0.72rem;">
+            <select onchange="changeRest(${exIdx}, Number(this.value))" style="background:var(--bg); color:var(--muted); border:1px solid var(--border); border-radius:7px; padding:4px 6px; font-size:0.72rem;">
               <option value="60" ${ex.restSec === 60 ? "selected" : ""}>휴식 1분</option>
               <option value="75" ${ex.restSec === 75 ? "selected" : ""}>휴식 75초(고립)</option>
               <option value="90" ${ex.restSec === 90 ? "selected" : ""}>휴식 1분30</option>
               <option value="120" ${ex.restSec === 120 ? "selected" : ""}>휴식 2분(보조)</option>
               <option value="150" ${ex.restSec === 150 ? "selected" : ""}>휴식 2분30(다관절)</option>
             </select>
-            <button onclick="removeSet(${exIdx})" class="outline" style="padding:4px 8px; font-size:0.72rem;">-세트</button>
-            <button onclick="addSet(${exIdx})" class="outline" style="padding:4px 8px; font-size:0.72rem;">+세트</button>
+            <button type="button" onclick="removeSet(${exIdx})" class="outline" style="padding:4px 8px; font-size:0.72rem;">-세트</button>
+            <button type="button" onclick="addSet(${exIdx})" class="outline" style="padding:4px 8px; font-size:0.72rem;">+세트</button>
           </div>
         </div>
       </div>
     `).join("");
   }
 
-  function formatRestLabel(sec) {
-    if (sec % 60 === 0) return `${sec / 60}분`;
-    if (sec > 60) return `${Math.floor(sec / 60)}분 ${sec % 60}초`;
-    return `${sec}초`;
-  }
-
-  function toggleDayRest() {
-    const day = state.days[state.selectedDay];
-    day.isRest = !day.isRest;
-    if (!day.isRest && day.title.includes("휴식")) {
-      day.title = "자유 분할 운동일";
-    }
-    saveState();
+  window.selectDay = function (idx) {
+    currentState.selectedDay = idx;
+    saveState(currentState);
     render();
-  }
+  };
 
-  function updateDayTitle(val) {
-    state.days[state.selectedDay].title = val;
-    saveState();
-  }
+  window.toggleDayRest = function () {
+    const day = currentState.days[currentState.selectedDay];
+    day.isRest = !day.isRest;
+    if (!day.isRest && day.title.includes("휴식")) day.title = "자유 분할 운동일";
+    saveState(currentState);
+    render();
+  };
 
-  function setExerciseStep(exIdx, step) {
-    const ex = state.days[state.selectedDay].exercises[exIdx];
-    ex.step = step;
-    saveState();
-    renderExercises();
-  }
+  window.updateDayTitle = function (val) {
+    currentState.days[currentState.selectedDay].title = val;
+    saveState(currentState);
+  };
 
-  function changeExerciseRest(exIdx, sec) {
-    state.days[state.selectedDay].exercises[exIdx].restSec = sec;
-    saveState();
-    renderExercises();
-  }
+  window.setStep = function (exIdx, step) {
+    currentState.days[currentState.selectedDay].exercises[exIdx].step = step;
+    saveState(currentState);
+    render();
+  };
 
-  function changeWeight(exIdx, setIdx, delta) {
-    const set = state.days[state.selectedDay].exercises[exIdx].sets[setIdx];
+  window.changeRest = function (exIdx, sec) {
+    currentState.days[currentState.selectedDay].exercises[exIdx].restSec = sec;
+    saveState(currentState);
+    render();
+  };
+
+  window.changeWeight = function (exIdx, sIdx, delta) {
+    const set = currentState.days[currentState.selectedDay].exercises[exIdx].sets[sIdx];
     set.weight = Math.max(0, Number((set.weight + delta).toFixed(2)));
-    saveState();
-    renderExercises();
-  }
+    saveState(currentState);
+    render();
+  };
 
-  function changeReps(exIdx, setIdx, delta) {
-    const set = state.days[state.selectedDay].exercises[exIdx].sets[setIdx];
+  window.changeReps = function (exIdx, sIdx, delta) {
+    const set = currentState.days[currentState.selectedDay].exercises[exIdx].sets[sIdx];
     set.reps = Math.max(1, set.reps + delta);
-    saveState();
-    renderExercises();
-  }
+    saveState(currentState);
+    render();
+  };
 
-  function toggleSetDone(exIdx, setIdx) {
-    const ex = state.days[state.selectedDay].exercises[exIdx];
-    const set = ex.sets[setIdx];
+  window.toggleSetDone = function (exIdx, sIdx) {
+    const ex = currentState.days[currentState.selectedDay].exercises[exIdx];
+    const set = ex.sets[sIdx];
     set.done = !set.done;
-    saveState();
-    renderExercises();
-
-    // 세트 완료 체크 시 해당 운동의 추천 휴식 타이머 자동 실행
-    if (set.done && state.autoStartTimer) {
-      startRestTimer(ex.restSec, `${ex.name} 휴식`);
+    saveState(currentState);
+    render();
+    if (set.done && currentState.autoStartTimer) {
+      window.startRestTimer(ex.restSec, `${ex.name} 휴식`);
     }
-  }
+  };
 
-  function addSet(exIdx) {
-    const sets = state.days[state.selectedDay].exercises[exIdx].sets;
+  window.addSet = function (exIdx) {
+    const sets = currentState.days[currentState.selectedDay].exercises[exIdx].sets;
     const last = sets[sets.length - 1] || { weight: 20, reps: 10 };
     sets.push({ weight: last.weight, reps: last.reps, done: false });
-    saveState();
-    renderExercises();
-  }
+    saveState(currentState);
+    render();
+  };
 
-  function removeSet(exIdx) {
-    const sets = state.days[state.selectedDay].exercises[exIdx].sets;
+  window.removeSet = function (exIdx) {
+    const sets = currentState.days[currentState.selectedDay].exercises[exIdx].sets;
     if (sets.length > 1) {
       sets.pop();
-      saveState();
-      renderExercises();
+      saveState(currentState);
+      render();
     }
-  }
+  };
 
-  function deleteExercise(exIdx) {
+  window.deleteExercise = function (exIdx) {
     if (!confirm("이 종목을 삭제할까요?")) return;
-    state.days[state.selectedDay].exercises.splice(exIdx, 1);
-    saveState();
-    renderExercises();
-  }
+    currentState.days[currentState.selectedDay].exercises.splice(exIdx, 1);
+    saveState(currentState);
+    render();
+  };
 
-  function resetTodayChecks() {
-    state.days[state.selectedDay].exercises.forEach(ex => {
-      ex.sets.forEach(s => { s.done = false; });
+  window.resetChecks = function () {
+    currentState.days[currentState.selectedDay].exercises.forEach((ex) => {
+      ex.sets.forEach((s) => { s.done = false; });
     });
-    saveState();
-    renderExercises();
-  }
+    saveState(currentState);
+    render();
+  };
 
-  // 모달 관련
-  function openAddModal() {
+  // 모달 제어
+  window.closeModal = function (id) {
+    document.getElementById(id).classList.remove("open");
+  };
+
+  window.openScanModal = function () {
+    scannedItems = scanStorageKeys();
+    const wrap = document.getElementById("scanResultsWrap");
+    if (!scannedItems.length) {
+      wrap.innerHTML = `<div class="scan-item">현재 주소(${escapeHtml(location.href)})의 localStorage에 이전 트래커 키가 없습니다. 전에 쓰던 파일/주소와 같은 경로인지 확인하거나, 백업/복원에서 JSON을 붙여넣어 복원하세요.</div>`;
+    } else {
+      wrap.innerHTML = scannedItems.map((it, i) => `
+        <div class="scan-item">
+          <div style="font-weight:700; margin-bottom:4px;">${escapeHtml(it.key)} (${it.raw.length}자)</div>
+          <div style="color:var(--muted); word-break:break-all; margin-bottom:6px;">${escapeHtml(it.raw.slice(0, 140))}${it.raw.length > 140 ? "..." : ""}</div>
+          ${it.normalized
+            ? `<button type="button" onclick="applyScanned(${i})" class="success" style="padding:5px 9px; font-size:0.74rem;">이 키의 기록으로 복구</button>`
+            : `<button type="button" onclick="copyScanned(${i})" class="outline" style="padding:5px 9px; font-size:0.74rem;">원본 JSON 복사</button>`
+          }
+        </div>
+      `).join("");
+    }
+    document.getElementById("scanModal").classList.add("open");
+  };
+
+  window.applyScanned = function (i) {
+    const item = scannedItems[i];
+    if (!item || !item.normalized) return;
+    saveState(item.normalized);
+    noticeMessage = `"${item.key}" 키의 기록을 복구했습니다.`;
+    window.closeModal("scanModal");
+    render();
+  };
+
+  window.copyScanned = function (i) {
+    const item = scannedItems[i];
+    if (!item) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(item.raw).catch(() => {});
+    alert(`"${item.key}" 원본 텍스트를 복사했습니다. 백업/복원 창에 붙여넣어 확인해 보세요.`);
+  };
+
+  window.openAddModal = function () {
     document.getElementById("newExName").value = "";
     document.getElementById("newExNote").value = "";
     document.getElementById("addModal").classList.add("open");
-  }
+  };
 
-  function syncRecommendedRestOnModal() {
+  window.syncRecommendedRestOnModal = function () {
     const step = Number(document.getElementById("newExStep").value);
     document.getElementById("newExRest").value = step === 1 ? "75" : "120";
-  }
+  };
 
-  function saveNewExercise() {
+  window.saveNewExercise = function () {
     const name = document.getElementById("newExName").value.trim();
     if (!name) return alert("운동 이름을 입력해 주세요.");
     const step = Number(document.getElementById("newExStep").value);
@@ -1137,72 +1220,63 @@
     const setsCount = Number(document.getElementById("newExSets").value) || 3;
     const note = document.getElementById("newExNote").value.trim();
 
-    state.days[state.selectedDay].exercises.push(
+    currentState.days[currentState.selectedDay].exercises.push(
       createExercise(name, step, restSec, weight, reps, setsCount, note)
     );
-    saveState();
-    closeModal("addModal");
-    renderExercises();
-  }
-
-  function openPresetModal() {
-    document.getElementById("presetModal").classList.add("open");
-  }
-
-  function applyPreset(type) {
-    if (!confirm("선택한 프리셋으로 요일·운동 구성을 덮어쓸까요? (필요 시 먼저 백업/복원에서 JSON을 저장해 두세요)")) return;
-    const next = buildPresetData(type);
-    saveState(next);
-    closeModal("presetModal");
+    saveState(currentState);
+    window.closeModal("addModal");
     render();
-  }
+  };
 
-  function openBackupModal() {
-    document.getElementById("backupJsonArea").value = JSON.stringify(state, null, 2);
+  window.openPresetModal = function () {
+    document.getElementById("presetModal").classList.add("open");
+  };
+
+  window.applyPreset = function (type) {
+    if (!confirm("선택한 프리셋으로 요일·운동 구성을 덮어쓸까요?")) return;
+    saveState(buildPresetData(type));
+    window.closeModal("presetModal");
+    render();
+  };
+
+  window.openBackupModal = function () {
+    document.getElementById("backupJsonArea").value = JSON.stringify(currentState, null, 2);
     document.getElementById("backupModal").classList.add("open");
-  }
+  };
 
-  function copyBackupJson() {
+  window.copyBackupJson = function () {
     const area = document.getElementById("backupJsonArea");
     area.select();
-    navigator.clipboard?.writeText(area.value);
-    alert("전체 운동 기록 JSON이 클립보드에 복사되었습니다.");
-  }
+    if (navigator.clipboard) navigator.clipboard.writeText(area.value).catch(() => {});
+    alert("전체 기록 JSON이 복사되었습니다.");
+  };
 
-  function restoreBackupJson() {
+  window.restoreBackupJson = function () {
+    const rawText = document.getElementById("backupJsonArea").value.trim();
+    if (!rawText) return alert("복원할 JSON 데이터를 먼저 붙여넣어 주세요.");
     try {
-      const parsed = JSON.parse(document.getElementById("backupJsonArea").value);
-      if (!parsed || !Array.isArray(parsed.days) || parsed.days.length !== 7) {
-        return alert("올바른 트래커 백업 데이터 형식이 아닙니다.");
+      const parsed = JSON.parse(rawText);
+      const normalized = normalizeCandidateData(parsed);
+      if (!normalized) {
+        return alert("요일(days) 구조가 포함된 트래커 JSON 형식이 아닙니다.");
       }
-      saveState(parsed);
-      closeModal("backupModal");
+      saveState(normalized);
+      noticeMessage = "붙여넣은 JSON 데이터가 정상 복원되었습니다.";
+      window.closeModal("backupModal");
       render();
-      alert("운동 기록이 정상적으로 복원되었습니다.");
+      alert("복원이 완료되었습니다.");
     } catch (e) {
-      alert("JSON 형식이 올바르지 않습니다.");
+      alert("JSON 문법이 올바르지 않습니다. 전체 복사된 JSON을 그대로 붙여넣어 주세요.");
     }
-  }
+  };
 
-  function closeModal(id) {
-    document.getElementById(id).classList.remove("open");
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  // 초기 구동
   updateNotifyBtn();
   render();
-  if (getTimerState()) {
+  if (getTimerObj()) {
     tickTimer();
     timerInterval = setInterval(tickTimer, 250);
   }
+})();
 </script>
 </body>
 </html>
