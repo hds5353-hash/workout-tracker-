@@ -32,9 +32,8 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(10px);
+      z-index: 20;
+      background: #0f172a;
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
     }
@@ -48,29 +47,20 @@
       flex-wrap: wrap;
     }
 
-    h1 {
-      font-size: 1.02rem;
-      margin: 0;
-      font-weight: 700;
-    }
+    h1 { font-size: 1.02rem; margin: 0; font-weight: 700; }
 
-    .header-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .header-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
     button {
       border: none;
       border-radius: 10px;
-      padding: 7px 10px;
+      padding: 8px 11px;
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       color: var(--text);
       background: var(--card-sub);
     }
-    button:active { transform: scale(0.97); }
     button.primary { background: var(--primary); }
     button.success { background: var(--success); color: #052e16; }
     button.warning { background: var(--warning); color: #271702; }
@@ -99,7 +89,7 @@
     }
     .day-tab.active {
       border-color: var(--primary);
-      background: rgba(59, 130, 246, 0.2);
+      background: rgba(59, 130, 246, 0.22);
     }
     .day-tab .dot {
       width: 6px;
@@ -108,10 +98,7 @@
       margin-top: 4px;
       background: var(--success);
     }
-    .day-tab.rest .dot {
-      background: var(--muted);
-      opacity: 0.45;
-    }
+    .day-tab.rest .dot { background: var(--muted); opacity: 0.45; }
 
     .container {
       max-width: 640px;
@@ -119,20 +106,32 @@
       padding: 14px;
     }
 
-    .notice-box {
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(59, 130, 246, 0.45);
-      color: #dbeafe;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      font-size: 0.8rem;
+    .panel {
       display: none;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
     }
-    .notice-box.show { display: flex; }
+    .panel.open { display: block; }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: #6ee7b7;
+      min-height: 18px;
+    }
+
+    textarea, input, select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.85rem;
+    }
 
     .day-banner {
       background: var(--card);
@@ -150,18 +149,6 @@
       flex-wrap: wrap;
     }
 
-    .day-title-input {
-      background: transparent;
-      border: none;
-      border-bottom: 1px dashed var(--border);
-      color: var(--text);
-      font-size: 0.98rem;
-      font-weight: 700;
-      padding: 4px 2px;
-      width: 100%;
-      margin-top: 8px;
-    }
-
     .badge {
       font-size: 0.72rem;
       font-weight: 700;
@@ -170,10 +157,7 @@
       background: rgba(16, 185, 129, 0.16);
       color: #34d399;
     }
-    .badge.rest {
-      background: rgba(148, 163, 184, 0.16);
-      color: var(--muted);
-    }
+    .badge.rest { background: rgba(148, 163, 184, 0.16); color: var(--muted); }
 
     .exercise-card {
       background: var(--card);
@@ -183,26 +167,8 @@
       margin-bottom: 12px;
     }
 
-    .ex-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .ex-name {
-      font-size: 0.96rem;
-      font-weight: 700;
-      margin: 0 0 6px 0;
-    }
-
-    .ex-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
+    .ex-name { font-size: 0.96rem; font-weight: 700; margin: 0 0 6px 0; }
+    .ex-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
 
     .step-toggle {
       display: inline-flex;
@@ -218,14 +184,8 @@
       background: transparent;
       color: var(--muted);
     }
-    .step-toggle button.active-iso {
-      background: var(--success);
-      color: #052e16;
-    }
-    .step-toggle button.active-comp {
-      background: var(--primary);
-      color: #fff;
-    }
+    .step-toggle button.active-iso { background: var(--success); color: #052e16; }
+    .step-toggle button.active-comp { background: var(--primary); color: #fff; }
 
     .rest-pill {
       font-size: 0.72rem;
@@ -238,20 +198,14 @@
 
     .set-row {
       display: grid;
-      grid-template-columns: 34px 1fr 1fr 42px;
+      grid-template-columns: 36px 1fr 1fr 42px;
       gap: 6px;
       align-items: center;
       padding: 6px 0;
       border-top: 1px solid rgba(51, 65, 85, 0.55);
     }
     .set-row:first-of-type { border-top: none; }
-
-    .set-num {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-align: center;
-    }
+    .set-num { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-align: center; }
 
     .stepper {
       display: flex;
@@ -261,18 +215,8 @@
       border-radius: 9px;
       overflow: hidden;
     }
-    .stepper button {
-      border-radius: 0;
-      padding: 7px 8px;
-      background: transparent;
-      font-size: 0.9rem;
-    }
-    .stepper span {
-      flex: 1;
-      text-align: center;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
+    .stepper button { border-radius: 0; padding: 7px 8px; background: transparent; font-size: 0.9rem; }
+    .stepper span { flex: 1; text-align: center; font-size: 0.82rem; font-weight: 700; }
 
     .check-btn {
       width: 36px;
@@ -285,11 +229,7 @@
       justify-content: center;
       margin-left: auto;
     }
-    .check-btn.done {
-      background: var(--success);
-      border-color: var(--success);
-      color: #052e16;
-    }
+    .check-btn.done { background: var(--success); border-color: var(--success); color: #052e16; }
 
     .ex-footer {
       display: flex;
@@ -302,22 +242,16 @@
       flex-wrap: wrap;
     }
 
-    .note-text {
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
     .timer-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 40;
-      background: rgba(15, 23, 42, 0.97);
+      z-index: 30;
+      background: #0f172a;
       border-top: 1px solid var(--border);
       padding: 10px 14px;
     }
-
     .timer-inner {
       max-width: 640px;
       margin: 0 auto;
@@ -326,89 +260,10 @@
       align-items: center;
       gap: 10px;
     }
-
-    .timer-display {
-      font-size: 1.4rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: #fbbf24;
-    }
-    .timer-display.finished {
-      color: var(--success);
-    }
-
-    .timer-label {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .timer-controls {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(2, 6, 23, 0.8);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 480px;
-      padding: 18px;
-      max-height: 86vh;
-      overflow-y: auto;
-    }
-    .modal h2 {
-      margin: 0 0 10px 0;
-      font-size: 1rem;
-    }
-
-    .field { margin-bottom: 10px; }
-    .field label {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 9px 10px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.86rem;
-    }
-
-    .scan-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 8px;
-      font-size: 0.78rem;
-    }
-
-    .rest-screen {
-      text-align: center;
-      padding: 32px 16px;
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-    }
+    .timer-display { font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; color: #fbbf24; }
+    .timer-display.finished { color: var(--success); }
+    .timer-label { font-size: 0.72rem; color: var(--muted); }
+    .timer-controls { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
   </style>
 </head>
 <body>
@@ -417,20 +272,62 @@
   <div class="header-top">
     <h1>점진적 과부하 트래커</h1>
     <div class="header-actions">
-      <button type="button" onclick="openScanModal()" class="warning">기존 기록 찾기</button>
-      <button type="button" onclick="openPresetModal()" class="outline">프리셋</button>
-      <button type="button" onclick="openBackupModal()" class="outline">백업/복원</button>
-      <button type="button" onclick="requestNotifyPermission()" id="notifBtn" class="outline">알림 켜기</button>
+      <button type="button" id="btnToggleBackup" class="warning">백업 / 복원</button>
+      <button type="button" id="btnToggleAdd" class="primary">+ 종목 추가</button>
+      <button type="button" id="btnPreset4" class="outline">주4일 프리셋</button>
+      <button type="button" id="btnPreset5" class="outline">주5일 프리셋</button>
     </div>
   </div>
   <div class="day-tabs" id="dayTabs"></div>
 </header>
 
 <div class="container">
-  <div class="notice-box" id="noticeBox">
-    <span id="noticeText"></span>
-    <button type="button" onclick="hideNotice()" class="outline" style="padding:4px 8px; font-size:0.72rem;">닫기</button>
+  <!-- 인라인 백업/복원 패널 -->
+  <div class="panel" id="backupPanel">
+    <div style="font-weight:700; margin-bottom:6px;">데이터 백업 / JSON 복원</div>
+    <div style="font-size:0.76rem; color:var(--muted); margin-bottom:8px;">
+      저장 키: <code>PROGRESSIVE_OVERLOAD_TRACKER_PERMANENT_DB_V1</code> (코드를 수정해도 기존 기록 유지)
+    </div>
+    <textarea id="backupArea" rows="6" placeholder="여기에 백업 JSON을 붙여넣거나 현재 저장 데이터를 확인하세요."></textarea>
+    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+      <button type="button" id="btnLoadCurrentJson" class="outline">현재 기록 불러오기</button>
+      <button type="button" id="btnCopyJson" class="primary">JSON 복사</button>
+      <button type="button" id="btnRestoreJson" class="success">붙여넣은 JSON 복원</button>
+    </div>
+    <div class="status-msg" id="backupStatus"></div>
   </div>
+
+  <!-- 인라인 종목 추가 패널 -->
+  <div class="panel" id="addPanel">
+    <div style="font-weight:700; margin-bottom:8px;">새 운동 종목 추가</div>
+    <div style="display:grid; gap:8px;">
+      <input type="text" id="addName" placeholder="운동 이름 (예: 사레레, 시티드 로우)" />
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <select id="addStep">
+          <option value="5">다관절 (5kg 단위)</option>
+          <option value="1">고립 (1kg 단위)</option>
+        </select>
+        <select id="addRest">
+          <option value="150">추천 휴식 150초 (2분30)</option>
+          <option value="120" selected>추천 휴식 120초 (2분)</option>
+          <option value="90">추천 휴식 90초 (1분30)</option>
+          <option value="75">추천 휴식 75초 (1분15)</option>
+        </select>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+        <input type="number" id="addWeight" value="20" step="0.5" placeholder="무게(kg)" />
+        <input type="number" id="addReps" value="10" min="1" placeholder="목표 횟수" />
+        <input type="number" id="addSets" value="3" min="1" placeholder="세트 수" />
+      </div>
+      <input type="text" id="addNote" placeholder="메모 (예: RIR 1~2, 허리 중립)" />
+      <div style="display:flex; gap:6px;">
+        <button type="button" id="btnSaveExercise" class="primary">종목 저장</button>
+        <button type="button" id="btnCancelAdd" class="outline">닫기</button>
+      </div>
+    </div>
+    <div class="status-msg" id="addStatus"></div>
+  </div>
+
   <div class="day-banner" id="dayBanner"></div>
   <div id="exerciseList"></div>
 </div>
@@ -442,205 +339,76 @@
       <div class="timer-display" id="timerDisplay">02:00</div>
     </div>
     <div class="timer-controls">
-      <button type="button" onclick="startRestTimer(75, '고립 추천 휴식')">75초</button>
-      <button type="button" onclick="startRestTimer(120, '보조 추천 휴식')">2분</button>
-      <button type="button" onclick="startRestTimer(150, '다관절 추천 휴식')">2분30</button>
-      <button type="button" onclick="adjustTimer(15)">+15s</button>
-      <button type="button" onclick="stopRestTimer()" class="danger">정지</button>
-    </div>
-  </div>
-</div>
-
-<!-- 기존 기록 스캔 모달 -->
-<div class="modal-backdrop" id="scanModal">
-  <div class="modal">
-    <h2>브라우저 저장소(localStorage) 스캔</h2>
-    <p style="font-size:0.78rem; color:var(--muted); margin-top:0;">
-      현재 접속 주소/파일 경로의 localStorage에 저장된 키들을 검사합니다.
-    </p>
-    <div id="scanResultsWrap"></div>
-    <div style="display:flex; justify-content:flex-end; margin-top:12px;">
-      <button type="button" onclick="closeModal('scanModal')" class="outline">닫기</button>
-    </div>
-  </div>
-</div>
-
-<!-- 종목 추가 모달 -->
-<div class="modal-backdrop" id="addModal">
-  <div class="modal">
-    <h2>운동 종목 추가</h2>
-    <div class="field">
-      <label>운동 이름</label>
-      <input type="text" id="newExName" placeholder="예: 바벨 벤치프레스, 사레레" />
-    </div>
-    <div class="field">
-      <label>증량 단위 (고립 1kg / 다관절 5kg)</label>
-      <select id="newExStep" onchange="syncRecommendedRestOnModal()">
-        <option value="5">다관절 (5kg 단위 증량)</option>
-        <option value="1">고립 (1kg 단위 증량)</option>
-      </select>
-    </div>
-    <div class="field">
-      <label>추천 휴식 시간 (초)</label>
-      <select id="newExRest">
-        <option value="150">150초 (2분 30초 - 고중량 다관절)</option>
-        <option value="120" selected>120초 (2분 - 일반 다관절·보조)</option>
-        <option value="90">90초 (1분 30초 - 케이블·머신 보조)</option>
-        <option value="75">75초 (1분 15초 - 고립·레이즈·복근)</option>
-        <option value="60">60초 (1분 - 고반복 고립)</option>
-      </select>
-    </div>
-    <div class="field">
-      <label>시작 무게 (kg) · 목표 횟수 · 세트 수</label>
-      <div style="display:flex; gap:8px;">
-        <input type="number" id="newExWeight" value="20" step="0.5" placeholder="무게(kg)" />
-        <input type="number" id="newExReps" value="10" min="1" max="50" placeholder="목표 횟수" />
-        <input type="number" id="newExSets" value="3" min="1" max="10" placeholder="세트 수" />
-      </div>
-    </div>
-    <div class="field">
-      <label>메모</label>
-      <input type="text" id="newExNote" placeholder="예: RIR 1~2 유지" />
-    </div>
-    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
-      <button type="button" onclick="closeModal('addModal')" class="outline">취소</button>
-      <button type="button" onclick="saveNewExercise()" class="primary">추가하기</button>
-    </div>
-  </div>
-</div>
-
-<!-- 프리셋 전환 모달 -->
-<div class="modal-backdrop" id="presetModal">
-  <div class="modal">
-    <h2>분할 프리셋 적용</h2>
-    <div style="display:flex; flex-direction:column; gap:8px;">
-      <button type="button" onclick="applyPreset('4day')" class="primary" style="text-align:left; padding:12px;">
-        <div>주 4일 축분할 (현재 감량기 루틴)</div>
-        <div style="font-size:0.74rem; opacity:0.85; font-weight:400;">월·화·목·금 운동 / 수·토·일 휴식</div>
-      </button>
-      <button type="button" onclick="applyPreset('5day')" class="success" style="text-align:left; padding:12px;">
-        <div>주 5일 축분할 (체지방 15% 달성 후)</div>
-        <div style="font-size:0.74rem; opacity:0.85; font-weight:400;">월·화·수·금·토 운동 / 목·일 휴식</div>
-      </button>
-    </div>
-    <div style="display:flex; justify-content:flex-end; margin-top:14px;">
-      <button type="button" onclick="closeModal('presetModal')" class="outline">닫기</button>
-    </div>
-  </div>
-</div>
-
-<!-- 백업/복원 모달 -->
-<div class="modal-backdrop" id="backupModal">
-  <div class="modal">
-    <h2>데이터 영구 보존 & 백업/복원</h2>
-    <p style="font-size:0.78rem; color:var(--muted); margin-top:0;">
-      코드를 수정·교체해도 아래 영구 키에 저장된 기록이 유지됩니다. JSON을 복사해 두거나 붙여넣고 복원할 수 있습니다.
-    </p>
-    <div class="field">
-      <textarea id="backupJsonArea" rows="7" placeholder="여기에 백업 JSON을 붙여넣고 '붙여넣은 데이터 복원'을 누르세요."></textarea>
-    </div>
-    <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-      <button type="button" onclick="copyBackupJson()" class="primary">전체 복사</button>
-      <button type="button" onclick="restoreBackupJson()" class="warning">붙여넣은 데이터 복원</button>
-      <button type="button" onclick="closeModal('backupModal')" class="outline">닫기</button>
+      <button type="button" data-rest="75" data-label="고립 추천 휴식">75초</button>
+      <button type="button" data-rest="120" data-label="보조 추천 휴식">2분</button>
+      <button type="button" data-rest="150" data-label="다관절 추천 휴식">2분30</button>
+      <button type="button" id="btnPlus15">+15s</button>
+      <button type="button" id="btnStopTimer" class="danger">정지</button>
     </div>
   </div>
 </div>
 
 <script>
-(function () {
-  const PERSISTENT_STORAGE_KEY = "PROGRESSIVE_OVERLOAD_TRACKER_PERMANENT_DB_V1";
-  const TIMER_STORAGE_KEY = "PROGRESSIVE_OVERLOAD_TRACKER_ACTIVE_TIMER_V1";
+  const DB_KEY = "PROGRESSIVE_OVERLOAD_TRACKER_PERMANENT_DB_V1";
+  const TIMER_KEY = "PROGRESSIVE_OVERLOAD_TRACKER_TIMER_V1";
   const DAY_NAMES = ["월", "화", "수", "목", "금", "토", "일"];
-
-  let noticeMessage = "";
-  let scannedItems = [];
   let timerInterval = null;
 
-  function getRecommendedRestByTitle(name, step) {
-    const n = String(name || "").toLowerCase();
-    if (n.includes("벤치") || n.includes("스쿼트") || n.includes("데드") || n.includes("풀업") || n.includes("바벨 로우")) return 150;
-    if (n.includes("프레스") || n.includes("로우") || n.includes("랫풀") || n.includes("암풀다운")) return 120;
-    if (n.includes("플라이") || n.includes("푸쉬다운") || n.includes("익스텐션") || n.includes("컬") || n.includes("카프")) return 90;
-    if (n.includes("사레레") || n.includes("케레레") || n.includes("레이즈") || n.includes("리버스 펙덱") || n.includes("크런치") || n.includes("레그레이즈")) return 75;
-    return step === 1 ? 75 : 120;
-  }
-
-  function createExercise(name, step, restSec, weight, reps, setsCount, note) {
-    const count = Math.max(1, Number(setsCount) || 3);
-    const w = Number(weight) || 0;
-    const r = Math.max(1, Number(reps) || 10);
+  function makeEx(name, step, restSec, weight, reps, setsCount, note = "") {
     return {
-      id: "ex_" + Math.random().toString(36).slice(2, 10),
-      name: String(name || "운동 종목"),
+      id: "ex_" + Math.random().toString(36).slice(2, 9),
+      name,
       step: Number(step) === 1 ? 1 : 5,
-      restSec: Number(restSec) || getRecommendedRestByTitle(name, step),
-      note: String(note || ""),
-      sets: Array.from({ length: count }, () => ({ weight: w, reps: r, done: false }))
+      restSec: Number(restSec) || 120,
+      note,
+      sets: Array.from({ length: Math.max(1, Number(setsCount) || 3) }, () => ({
+        weight: Number(weight) || 0,
+        reps: Math.max(1, Number(reps) || 10),
+        done: false
+      }))
     };
   }
 
-  function buildPresetData(type) {
-    if (type === "5day") {
+  function createDefaultData(mode = "4day") {
+    if (mode === "5day") {
       return {
         selectedDay: 0,
-        autoStartTimer: true,
         days: [
-          {
-            isRest: false,
-            title: "가슴 · 삼두 · 측후면 어깨 축",
-            exercises: [
-              createExercise("벤치프레스 (바벨)", 5, 150, 60, 8, 4, "60kg 정자세 횟수 누적 (RIR 1~2)"),
-              createExercise("인클라인 덤벨프레스", 5, 120, 16, 10, 3, "윗가슴 집중"),
-              createExercise("체스트 플라이", 1, 90, 35, 12, 3, "수축 1초 정지"),
-              createExercise("케이블 푸쉬다운", 1, 90, 25, 12, 3, "삼두 고립"),
-              createExercise("리버스 펙덱 / 후면 레이즈", 1, 75, 25, 15, 3, "1순위 후면 삼각근"),
-              createExercise("사레레", 1, 75, 6, 15, 3, "1순위 어깨 너비")
-            ]
-          },
-          {
-            isRest: false,
-            title: "하체 · 어깨 프레스 · 측면 축",
-            exercises: [
-              createExercise("스미스 스쿼트 (앞벅지)", 5, 150, 50, 10, 4, "뒤꿈치 원판 + 좁은 보폭, 허리 중립"),
-              createExercise("머신 숄더프레스", 5, 120, 30, 10, 3, "12회×3셋 달성 시 +5kg"),
-              createExercise("루마니안 데드리프트", 5, 120, 50, 10, 3, "스트랩 착용, 허리 말리기 직전 ROM"),
-              createExercise("사레레", 1, 75, 6, 15, 2, "측면 삼각근"),
-              createExercise("케레레", 1, 75, 12, 15, 2, "케이블 측면 고립")
-            ]
-          },
-          {
-            isRest: false,
-            title: "등 · 후면 어깨 메인 축",
-            exercises: [
-              createExercise("풀업 (맨몸/어시스트)", 5, 150, 0, 5, 3, "2순위 등 증량: 총합 횟수 누적"),
-              createExercise("시티드 로우", 5, 120, 45, 10, 3, "12회×3셋 달성 시 +5kg"),
-              createExercise("바벨 로우", 5, 120, 40, 10, 3, "허리 중립 유지"),
-              createExercise("랫풀다운", 5, 120, 45, 12, 3, "15회×3셋 달성 시 +5kg"),
-              createExercise("리버스 펙덱 플라이", 1, 75, 25, 15, 3, "1순위 후면 어깨")
-            ]
-          },
-          { isRest: true, title: "휴식일 (중추신경·근회복)", exercises: [] },
-          {
-            isRest: false,
-            title: "어깨 너비·후면 1순위 & 가슴/팔 디테일",
-            exercises: [
-              createExercise("사레레", 1, 75, 6, 15, 3, "1순위 어깨 너비 집중"),
-              createExercise("케레레", 1, 75, 12, 15, 3, "1순위 측면 케이블"),
-              createExercise("리버스 펙덱 플라이", 1, 75, 25, 15, 3, "주 2회 후면 볼륨"),
-              createExercise("인클라인 스미스 프레스", 5, 120, 40, 10, 3, "윗가슴 보완"),
-              createExercise("바벨컬", 1, 90, 25, 12, 3, "반동 없이 이두 고립")
-            ]
-          },
-          {
-            isRest: false,
-            title: "약점 보강 · 복근 · 가벼운 유산소",
-            exercises: [
-              createExercise("사레레 (약점 보강)", 1, 75, 6, 15, 3, "컨디션에 따라 2~3세트"),
-              createExercise("케이블 크런치", 1, 75, 30, 15, 3, "상복부 수축"),
-              createExercise("행잉 니 레그레이즈", 1, 75, 0, 12, 3, "하복부 고립")
-            ]
-          },
+          { isRest: false, title: "가슴 · 삼두 · 측후면 어깨 축", exercises: [
+            makeEx("벤치프레스 (바벨)", 5, 150, 60, 8, 4, "60kg 정자세 횟수 누적 (RIR 1~2)"),
+            makeEx("인클라인 덤벨프레스", 5, 120, 16, 10, 3, "윗가슴 집중"),
+            makeEx("체스트 플라이", 1, 90, 35, 12, 3, "수축 1초 정지"),
+            makeEx("케이블 푸쉬다운", 1, 90, 25, 12, 3, "삼두 고립"),
+            makeEx("사레레", 1, 75, 6, 15, 3, "1순위 어깨 너비"),
+            makeEx("리버스 펙덱 플라이", 1, 75, 25, 15, 3, "1순위 후면 삼각근")
+          ]},
+          { isRest: false, title: "하체 · 어깨 프레스 · 측면 축", exercises: [
+            makeEx("스미스 스쿼트 (앞벅지)", 5, 150, 45, 10, 4, "뒤꿈치 원판 + 좁은 보폭, 허리 중립"),
+            makeEx("머신 숄더프레스", 5, 120, 30, 10, 3, "12회×3셋 달성 시 +5kg"),
+            makeEx("루마니안 데드리프트", 5, 120, 45, 10, 3, "스트랩 착용, 허리 중립"),
+            makeEx("사레레", 1, 75, 6, 15, 2, "측면 삼각근"),
+            makeEx("케레레", 1, 75, 12, 15, 2, "케이블 측면 분리")
+          ]},
+          { isRest: false, title: "등 · 후면 어깨 메인 축", exercises: [
+            makeEx("풀업 (맨몸/어시스트)", 5, 150, 0, 5, 3, "2순위 등: 3세트 총합 횟수 누적"),
+            makeEx("시티드 로우", 5, 120, 40, 10, 3, "12회×3셋 달성 시 +5kg"),
+            makeEx("바벨 로우", 5, 120, 40, 10, 3, "허리 중립 유지"),
+            makeEx("랫풀다운", 5, 120, 45, 12, 3, "15회×3셋 달성 시 +5kg"),
+            makeEx("리버스 펙덱 플라이", 1, 75, 25, 15, 3, "1순위 후면 어깨")
+          ]},
+          { isRest: true, title: "휴식일", exercises: [] },
+          { isRest: false, title: "어깨 너비·후면 1순위 & 가슴/팔 디테일", exercises: [
+            makeEx("사레레", 1, 75, 6, 15, 3, "1순위 어깨 너비 집중"),
+            makeEx("케레레", 1, 75, 12, 15, 3, "1순위 측면 케이블"),
+            makeEx("리버스 펙덱 플라이", 1, 75, 25, 15, 3, "후면 삼각근"),
+            makeEx("인클라인 스미스 프레스", 5, 120, 40, 10, 3, "윗가슴 보조"),
+            makeEx("바벨컬", 1, 90, 25, 12, 3, "25kg 정자세 횟수 누적")
+          ]},
+          { isRest: false, title: "약점 보강 · 복근", exercises: [
+            makeEx("사레레", 1, 75, 6, 15, 3, "컨디션에 따라 2~3세트"),
+            makeEx("케이블 크런치", 1, 75, 30, 15, 2, "상복부 분리"),
+            makeEx("행잉 니 레그레이즈", 1, 75, 0, 12, 2, "하복부 분리")
+          ]},
           { isRest: true, title: "완전 휴식일", exercises: [] }
         ]
       };
@@ -648,635 +416,512 @@
 
     return {
       selectedDay: 0,
-      autoStartTimer: true,
       days: [
-        {
-          isRest: false,
-          title: "가슴 · 삼두 · 측후면 어깨",
-          exercises: [
-            createExercise("벤치프레스 (바벨)", 5, 150, 55, 10, 4, "10~12회 안정화 후 60kg(+5kg) 증량"),
-            createExercise("인클라인 덤벨프레스", 5, 120, 14, 10, 3, "윗가슴 타격 정자세"),
-            createExercise("체스트 플라이", 1, 90, 35, 12, 3, "수축 지점 1초 정지"),
-            createExercise("케이블 푸쉬다운", 1, 90, 25, 12, 3, "삼두 출력 확보"),
-            createExercise("사레레", 1, 75, 6, 15, 2, "측면 어깨"),
-            createExercise("후면 레이즈", 1, 75, 5, 15, 2, "후면 어깨")
-          ]
-        },
-        {
-          isRest: false,
-          title: "하체 · 어깨 · 암풀다운/바벨컬",
-          exercises: [
-            createExercise("스미스 스쿼트 (앞벅지 집중)", 5, 150, 45, 10, 4, "뒤꿈치 원판 받침 + 좁은 보폭, 허리 중립"),
-            createExercise("머신 숄더프레스", 5, 120, 30, 10, 3, "12회×3셋 달성 시 +5kg"),
-            createExercise("루마니안 데드리프트", 5, 120, 45, 10, 3, "스트랩 착용, 허리 말리기 직전 ROM"),
-            createExercise("사레레", 1, 75, 6, 15, 2, "측면 삼각근"),
-            createExercise("케레레", 1, 75, 12, 15, 2, "케이블 측면 별도 수행"),
-            createExercise("암풀다운", 1, 90, 25, 12, 3, "팔꿈치 고정(이두 개입 차단)"),
-            createExercise("바벨컬", 1, 90, 25, 12, 3, "빈바 웜업 1셋 후 25kg 12회×3셋")
-          ]
-        },
-        { isRest: true, title: "휴식일 (회복 및 수면 집중)", exercises: [] },
-        {
-          isRest: false,
-          title: "등 · 측면 · 삼두/전완",
-          exercises: [
-            createExercise("풀업 (맨몸/어시스트)", 5, 150, 0, 5, 3, "3세트 총합 횟수 누적 / 보조 -5kg"),
-            createExercise("시티드 로우", 5, 120, 40, 10, 3, "12회×3셋 달성 시 +5kg"),
-            createExercise("바벨 로우", 5, 120, 40, 10, 3, "허리 중립 유지하며 견갑 수축"),
-            createExercise("사레레", 1, 75, 6, 15, 2, "측면 삼각근"),
-            createExercise("케레레", 1, 75, 12, 15, 2, "케이블 측면"),
-            createExercise("덤벨 오버헤드 익스텐션", 1, 90, 10, 12, 2, "삼두 장두")
-          ]
-        },
-        {
-          isRest: false,
-          title: "가슴 · 등/후면 보조 · 복근/어깨/팔",
-          exercises: [
-            createExercise("덤벨 벤치프레스", 5, 120, 16, 10, 4, "14~16kg 정자세 점진적 과부하"),
-            createExercise("인클라인 스미스 프레스", 5, 120, 40, 10, 3, "윗가슴 보조"),
-            createExercise("리버스 펙덱 플라이", 1, 75, 25, 15, 3, "후면 삼각근 타격"),
-            createExercise("랫풀다운", 5, 120, 45, 12, 3, "15회×3셋 달성 시 +5kg"),
-            createExercise("케이블 크런치", 1, 75, 30, 15, 2, "상복부 고립"),
-            createExercise("행잉 니 레그레이즈", 1, 75, 0, 12, 2, "하복부 고립"),
-            createExercise("인클라인 덤벨컬", 1, 90, 8, 12, 2, "이두 장두")
-          ]
-        },
+        { isRest: false, title: "가슴 · 삼두 · 측후면 어깨", exercises: [
+          makeEx("벤치프레스 (바벨)", 5, 150, 55, 10, 4, "55kg 10~12회 안정화 후 60kg 증량"),
+          makeEx("인클라인 덤벨프레스", 5, 120, 15, 10, 3, "14~16kg 구간 정자세"),
+          makeEx("체스트 플라이", 1, 90, 35, 12, 3, "수축 1초 정지"),
+          makeEx("케이블 푸쉬다운", 1, 90, 25, 12, 3, "삼두 출력 확보"),
+          makeEx("사레레", 1, 75, 6, 15, 2, "측면 삼각근(최대 20회)"),
+          makeEx("후면 레이즈", 1, 75, 5, 15, 2, "후면 삼각근")
+        ]},
+        { isRest: false, title: "하체 · 어깨 · 암풀다운/바벨컬", exercises: [
+          makeEx("스미스 스쿼트 (앞벅지 집중)", 5, 150, 45, 10, 4, "뒤꿈치 원판 + 좁은 보폭, 허리 중립"),
+          makeEx("머신 숄더프레스", 5, 120, 30, 10, 3, "12회×3셋 달성 시 +5kg"),
+          makeEx("루마니안 데드리프트", 5, 120, 45, 10, 3, "스트랩 착용, 허리 말리기 직전 ROM"),
+          makeEx("사레레", 1, 75, 6, 15, 2, "사레레 별도 수행"),
+          makeEx("케레레", 1, 75, 12, 15, 2, "케레레 별도 수행"),
+          makeEx("암풀다운", 1, 90, 25, 12, 3, "팔꿈치 고정"),
+          makeEx("바벨컬", 1, 90, 25, 12, 3, "25kg 12회×3셋")
+        ]},
+        { isRest: true, title: "휴식일 (회복 집중)", exercises: [] },
+        { isRest: false, title: "등 · 측면 · 삼두/전완", exercises: [
+          makeEx("풀업 (맨몸/어시스트)", 5, 150, 0, 5, 3, "3세트 총합 횟수 누적 / 보조 -5kg"),
+          makeEx("시티드 로우", 5, 120, 40, 10, 3, "12회×3셋 달성 시 +5kg"),
+          makeEx("바벨 로우", 5, 120, 40, 10, 3, "허리 중립 유지"),
+          makeEx("사레레", 1, 75, 6, 15, 2, "측면 삼각근"),
+          makeEx("케레레", 1, 75, 12, 15, 2, "케이블 측면"),
+          makeEx("덤벨 오버헤드 익스텐션", 1, 90, 10, 12, 2, "삼두 장두")
+        ]},
+        { isRest: false, title: "가슴 · 등/후면 보조 · 복근/어깨/팔", exercises: [
+          makeEx("덤벨 벤치프레스", 5, 120, 16, 10, 4, "16kg 정자세 누적"),
+          makeEx("인클라인 스미스 프레스", 5, 120, 40, 10, 3, "윗가슴 보조"),
+          makeEx("리버스 펙덱 플라이", 1, 75, 25, 15, 3, "후면 삼각근"),
+          makeEx("랫풀다운", 5, 120, 45, 12, 3, "15회×3셋 달성 시 +5kg"),
+          makeEx("케이블 크런치", 1, 75, 30, 15, 2, "케이블 크런치 별도"),
+          makeEx("행잉 니 레그레이즈", 1, 75, 0, 12, 2, "행잉 레그레이즈 별도"),
+          makeEx("사레레", 1, 75, 6, 15, 2, "측면 삼각근"),
+          makeEx("케레레", 1, 75, 12, 15, 2, "케이블 측면"),
+          makeEx("인클라인 덤벨컬", 1, 90, 8, 12, 2, "이두 장두")
+        ]},
         { isRest: true, title: "휴식일", exercises: [] },
         { isRest: true, title: "완전 휴식일", exercises: [] }
       ]
     };
   }
 
-  function normalizeCandidateData(parsed) {
-    if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.days) || parsed.days.length === 0) {
-      return null;
-    }
-    const base = buildPresetData("4day");
-    const days = Array.from({ length: 7 }, (_, idx) => {
-      const src = parsed.days[idx] || base.days[idx] || { isRest: false, title: DAY_NAMES[idx] + "요일", exercises: [] };
-      const rawEx = Array.isArray(src.exercises) ? src.exercises : Array.isArray(src.items) ? src.items : [];
-      const exercises = rawEx.map((ex) => {
-        const name = ex.name || ex.label || ex.title || "운동 종목";
-        const step = Number(ex.step) === 1 || Number(ex.increment) === 1 ? 1 : 5;
-        const restSec = Number(ex.restSec || ex.rest || ex.restTime) || getRecommendedRestByTitle(name, step);
-        const rawSets = Array.isArray(ex.sets) && ex.sets.length
-          ? ex.sets
-          : Array.from({ length: Math.max(1, Number(ex.setCount || ex.setsCount || 3)) }, () => ({
-              weight: Number(ex.weight) || 0,
-              reps: Number(ex.reps) || 10,
-              done: false
-            }));
-        const sets = rawSets.map((s) => ({
-          weight: Number(s && (s.weight ?? s.kg ?? ex.weight ?? 0)) || 0,
-          reps: Math.max(1, Number(s && (s.reps ?? s.count ?? ex.reps ?? 10)) || 10),
-          done: Boolean(s && (s.done ?? s.checked ?? s.completed ?? false))
-        }));
-        return {
-          id: ex.id || "ex_" + Math.random().toString(36).slice(2, 10),
-          name: String(name),
-          step,
-          restSec,
-          note: String(ex.note || ex.memo || ""),
-          sets
-        };
-      });
-      return {
-        isRest: Boolean(src.isRest !== undefined ? src.isRest : src.rest),
-        title: String(src.title || src.name || base.days[idx].title),
-        exercises
-      };
-    });
-
-    return {
-      selectedDay: Math.min(6, Math.max(0, Number(parsed.selectedDay) || 0)),
-      autoStartTimer: parsed.autoStartTimer !== undefined ? Boolean(parsed.autoStartTimer) : true,
-      days
-    };
-  }
-
-  function scanStorageKeys() {
-    const list = [];
+  function loadDb() {
     try {
-      for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (!key || key === PERSISTENT_STORAGE_KEY || key === TIMER_STORAGE_KEY) continue;
-        const raw = localStorage.getItem(key) || "";
-        let normalized = null;
-        try {
-          normalized = normalizeCandidateData(JSON.parse(raw));
-        } catch (e) {}
-        list.push({ key, raw, normalized });
-      }
-    } catch (e) {}
-    return list;
-  }
-
-  function saveState(nextData) {
-    currentState = nextData;
-    try {
-      localStorage.setItem(PERSISTENT_STORAGE_KEY, JSON.stringify(currentState));
-    } catch (e) {}
-  }
-
-  function loadInitialState() {
-    try {
-      const raw = localStorage.getItem(PERSISTENT_STORAGE_KEY);
+      const raw = localStorage.getItem(DB_KEY);
       if (raw) {
-        const normalized = normalizeCandidateData(JSON.parse(raw));
-        if (normalized) return normalized;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.days) && parsed.days.length === 7) return parsed;
       }
     } catch (e) {}
-
-    const legacy = scanStorageKeys().filter((x) => x.normalized);
-    if (legacy.length > 0) {
-      noticeMessage = `이전 키("${legacy[0].key}")의 데이터를 자동으로 불러왔습니다.`;
-      return legacy[0].normalized;
-    }
-
-    return buildPresetData("4day");
+    const def = createDefaultData("4day");
+    saveDb(def);
+    return def;
   }
 
-  let currentState = loadInitialState();
-  saveState(currentState);
+  function saveDb(data) {
+    db = data;
+    try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {}
+  }
+
+  let db = loadDb();
 
   // 타이머
-  function getTimerObj() {
+  function readTimer() {
     try {
-      const raw = localStorage.getItem(TIMER_STORAGE_KEY);
+      const raw = localStorage.getItem(TIMER_KEY);
       return raw ? JSON.parse(raw) : null;
-    } catch (e) {
-      return null;
-    }
+    } catch (e) { return null; }
   }
 
-  function setTimerObj(obj) {
+  function writeTimer(obj) {
     try {
-      if (!obj) localStorage.removeItem(TIMER_STORAGE_KEY);
-      else localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(obj));
+      if (!obj) localStorage.removeItem(TIMER_KEY);
+      else localStorage.setItem(TIMER_KEY, JSON.stringify(obj));
     } catch (e) {}
   }
 
-  function formatMMSS(sec) {
-    const s = Math.max(0, Math.ceil(sec));
-    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
-  }
-
-  function triggerAlert(label) {
+  function beepAndVibrate(label) {
     if ("vibrate" in navigator) {
       try { navigator.vibrate([250, 120, 250, 120, 400]); } catch (e) {}
     }
     try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (AudioCtx) {
-        const ctx = new AudioCtx();
-        [0, 0.22, 0.44].forEach((offset, idx) => {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) {
+        const ctx = new Ctx();
+        [0, 0.22, 0.44].forEach((off, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = "sine";
-          osc.frequency.value = idx === 2 ? 1046.5 : 880;
-          gain.gain.setValueAtTime(0.22, ctx.currentTime + offset);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.18);
+          osc.frequency.value = i === 2 ? 1046.5 : 880;
+          gain.gain.setValueAtTime(0.22, ctx.currentTime + off);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + off + 0.18);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + offset);
-          osc.stop(ctx.currentTime + offset + 0.19);
+          osc.start(ctx.currentTime + off);
+          osc.stop(ctx.currentTime + off + 0.19);
         });
       }
     } catch (e) {}
-
     if ("Notification" in window && Notification.permission === "granted") {
-      try {
-        new Notification("휴식 완료! 다음 세트를 시작하세요", {
-          body: `${label} 시간이 종료되었습니다.`
-        });
-      } catch (e) {}
+      try { new Notification("휴식 완료", { body: `${label} 시간이 끝났습니다.` }); } catch (e) {}
     }
   }
 
-  function tickTimer() {
-    const t = getTimerObj();
+  function syncTimer() {
+    const t = readTimer();
     const disp = document.getElementById("timerDisplay");
     const sub = document.getElementById("timerSubLabel");
-    if (!t || !disp || !sub) return;
-
-    const remMs = t.endTime - Date.now();
-    if (remMs > 0) {
+    if (!t) return;
+    const rem = t.endTime - Date.now();
+    if (rem > 0) {
+      const s = Math.ceil(rem / 1000);
       disp.classList.remove("finished");
-      disp.textContent = formatMMSS(remMs / 1000);
-      sub.textContent = `${t.label} (백그라운드 유지 중)`;
+      disp.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+      sub.textContent = `${t.label} (백그라운드 유지)`;
     } else {
       disp.textContent = "00:00";
       disp.classList.add("finished");
       sub.textContent = `✅ ${t.label} 완료`;
-      if (!t.notified) {
-        t.notified = true;
-        setTimerObj(t);
-        triggerAlert(t.label);
+      if (!t.doneNotified) {
+        t.doneNotified = true;
+        writeTimer(t);
+        beepAndVibrate(t.label);
       }
     }
   }
 
-  window.startRestTimer = function (seconds, label) {
-    setTimerObj({ endTime: Date.now() + seconds * 1000, label: label || "휴식 중", notified: false });
-    tickTimer();
-    if (!timerInterval) timerInterval = setInterval(tickTimer, 250);
-  };
-
-  window.adjustTimer = function (deltaSec) {
-    const t = getTimerObj();
-    if (!t) {
-      window.startRestTimer(Math.max(15, 60 + deltaSec), "휴식 중");
-      return;
+  function startTimer(sec, label) {
+    if ("Notification" in window && Notification.permission === "default") {
+      try { Notification.requestPermission(); } catch (e) {}
     }
-    t.endTime = Math.max(Date.now(), t.endTime) + deltaSec * 1000;
-    t.notified = false;
-    setTimerObj(t);
-    tickTimer();
-  };
-
-  window.stopRestTimer = function () {
-    setTimerObj(null);
-    if (timerInterval) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-    }
-    document.getElementById("timerDisplay").classList.remove("finished");
-    document.getElementById("timerDisplay").textContent = "02:00";
-    document.getElementById("timerSubLabel").textContent = "휴식 타이머 대기 중";
-  };
-
-  window.requestNotifyPermission = function () {
-    if (!("Notification" in window)) {
-      alert("이 브라우저는 시스템 알림을 지원하지 않습니다. 완료 시 비프음과 진동으로 알려드립니다.");
-      return;
-    }
-    Notification.requestPermission().then((perm) => {
-      updateNotifyBtn();
-      if (perm === "granted") {
-        new Notification("알림 설정 완료", { body: "휴식 종료 시 알림이 울립니다." });
-      }
-    });
-  };
-
-  function updateNotifyBtn() {
-    const btn = document.getElementById("notifBtn");
-    if (!btn) return;
-    if (!("Notification" in window)) {
-      btn.textContent = "소리/진동";
-      return;
-    }
-    if (Notification.permission === "granted") {
-      btn.textContent = "알림 켜짐";
-      btn.classList.add("success");
-      btn.classList.remove("outline");
-    }
+    writeTimer({ endTime: Date.now() + sec * 1000, label: label || "휴식 중", doneNotified: false });
+    syncTimer();
+    if (!timerInterval) timerInterval = setInterval(syncTimer, 250);
   }
 
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) tickTimer();
-  });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) syncTimer(); });
 
   // 렌더링
-  function escapeHtml(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function formatRestLabel(sec) {
+  function fmtRest(sec) {
     if (sec % 60 === 0) return `${sec / 60}분`;
     if (sec > 60) return `${Math.floor(sec / 60)}분 ${sec % 60}초`;
     return `${sec}초`;
   }
 
-  window.hideNotice = function () {
-    noticeMessage = "";
-    document.getElementById("noticeBox").classList.remove("show");
-  };
-
   function render() {
-    const box = document.getElementById("noticeBox");
-    if (noticeMessage) {
-      document.getElementById("noticeText").textContent = noticeMessage;
-      box.classList.add("show");
-    } else {
-      box.classList.remove("show");
-    }
+    const tabsEl = document.getElementById("dayTabs");
+    tabsEl.innerHTML = "";
+    db.days.forEach((d, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `day-tab ${db.selectedDay === idx ? "active" : ""} ${d.isRest ? "rest" : ""}`;
+      b.innerHTML = `<span>${DAY_NAMES[idx]}</span><span style="font-size:0.65rem; color:var(--muted); margin-top:2px;">${d.isRest ? "휴식" : "운동"}</span><span class="dot"></span>`;
+      b.addEventListener("click", () => {
+        db.selectedDay = idx;
+        saveDb(db);
+        render();
+      });
+      tabsEl.appendChild(b);
+    });
 
-    const tabs = document.getElementById("dayTabs");
-    tabs.innerHTML = currentState.days.map((d, idx) => `
-      <button type="button" class="day-tab ${currentState.selectedDay === idx ? "active" : ""} ${d.isRest ? "rest" : ""}" onclick="selectDay(${idx})">
-        <span>${DAY_NAMES[idx]}</span>
-        <span style="font-size:0.65rem; color:var(--muted); margin-top:2px;">${d.isRest ? "휴식" : "운동"}</span>
-        <span class="dot"></span>
-      </button>
-    `).join("");
+    const day = db.days[db.selectedDay];
+    const bannerEl = document.getElementById("dayBanner");
+    bannerEl.innerHTML = "";
 
-    const day = currentState.days[currentState.selectedDay];
-    document.getElementById("dayBanner").innerHTML = `
-      <div class="day-banner-row">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <strong>${DAY_NAMES[currentState.selectedDay]}요일</strong>
-          <span class="badge ${day.isRest ? "rest" : ""}">${day.isRest ? "휴식일" : "운동일"}</span>
-        </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" onclick="toggleDayRest()" class="${day.isRest ? "primary" : "outline"}">
-            ${day.isRest ? "운동일로 변경" : "휴식일로 변경"}
-          </button>
-          ${!day.isRest ? `<button type="button" onclick="resetChecks()" class="outline">체크 초기화</button>` : ""}
-          ${!day.isRest ? `<button type="button" onclick="openAddModal()" class="primary">+ 종목 추가</button>` : ""}
-        </div>
+    const row = document.createElement("div");
+    row.className = "day-banner-row";
+    row.innerHTML = `
+      <div style="display:flex; align-items:center; gap:8px;">
+        <strong>${DAY_NAMES[db.selectedDay]}요일</strong>
+        <span class="badge ${day.isRest ? "rest" : ""}">${day.isRest ? "휴식일" : "운동일"}</span>
       </div>
-      <input type="text" class="day-title-input" value="${escapeHtml(day.title)}" onchange="updateDayTitle(this.value)" placeholder="요일 분할 메모" />
     `;
 
-    const list = document.getElementById("exerciseList");
+    const btnGroup = document.createElement("div");
+    btnGroup.style.display = "flex";
+    btnGroup.style.gap = "6px";
+
+    const toggleRestBtn = document.createElement("button");
+    toggleRestBtn.type = "button";
+    toggleRestBtn.className = day.isRest ? "primary" : "outline";
+    toggleRestBtn.textContent = day.isRest ? "운동일로 변경" : "휴식일로 변경";
+    toggleRestBtn.addEventListener("click", () => {
+      day.isRest = !day.isRest;
+      if (!day.isRest && day.title.includes("휴식")) day.title = "운동일";
+      saveDb(db);
+      render();
+    });
+    btnGroup.appendChild(toggleRestBtn);
+
+    if (!day.isRest) {
+      const resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "outline";
+      resetBtn.textContent = "체크 초기화";
+      resetBtn.addEventListener("click", () => {
+        day.exercises.forEach((ex) => ex.sets.forEach((s) => { s.done = false; }));
+        saveDb(db);
+        render();
+      });
+      btnGroup.appendChild(resetBtn);
+    }
+
+    row.appendChild(btnGroup);
+    bannerEl.appendChild(row);
+
+    const titleInput = document.createElement("input");
+    titleInput.type = "text";
+    titleInput.style.marginTop = "8px";
+    titleInput.value = day.title;
+    titleInput.addEventListener("change", (e) => {
+      day.title = e.target.value;
+      saveDb(db);
+    });
+    bannerEl.appendChild(titleInput);
+
+    const listEl = document.getElementById("exerciseList");
+    listEl.innerHTML = "";
+
     if (day.isRest) {
-      list.innerHTML = `
-        <div class="rest-screen">
-          <div style="font-size:1.5rem; margin-bottom:6px;">🛌</div>
-          <div style="font-weight:700; margin-bottom:6px;">${DAY_NAMES[currentState.selectedDay]}요일 휴식일</div>
-          <div style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">운동이 필요하면 운동일로 변경 버튼을 누르세요.</div>
-          <button type="button" onclick="toggleDayRest()" class="primary">운동일로 변경</button>
-        </div>
-      `;
+      listEl.innerHTML = `<div class="day-banner" style="text-align:center; color:var(--muted);">${DAY_NAMES[db.selectedDay]}요일은 휴식일입니다.</div>`;
       return;
     }
 
-    if (!day.exercises.length) {
-      list.innerHTML = `
-        <div class="rest-screen">
-          <div style="font-weight:700; margin-bottom:8px;">등록된 종목이 없습니다.</div>
-          <button type="button" onclick="openAddModal()" class="primary">+ 종목 추가</button>
-        </div>
-      `;
-      return;
-    }
+    day.exercises.forEach((ex, exIdx) => {
+      const card = document.createElement("div");
+      card.className = "exercise-card";
 
-    list.innerHTML = day.exercises.map((ex, exIdx) => `
-      <div class="exercise-card">
-        <div class="ex-header">
-          <div>
-            <h3 class="ex-name">${escapeHtml(ex.name)}</h3>
-            <div class="ex-meta">
-              <div class="step-toggle">
-                <button type="button" class="${ex.step === 1 ? "active-iso" : ""}" onclick="setStep(${exIdx}, 1)">고립 1kg</button>
-                <button type="button" class="${ex.step === 5 ? "active-comp" : ""}" onclick="setStep(${exIdx}, 5)">다관절 5kg</button>
-              </div>
-              <button type="button" class="rest-pill" onclick="startRestTimer(${ex.restSec}, '${escapeHtml(ex.name)} 추천 휴식')">
-                ⏱ 추천 휴식 ${formatRestLabel(ex.restSec)}
-              </button>
-            </div>
-          </div>
-          <button type="button" onclick="deleteExercise(${exIdx})" class="outline" style="padding:4px 8px; font-size:0.72rem;">삭제</button>
-        </div>
-        <div>
-          ${ex.sets.map((s, sIdx) => `
-            <div class="set-row">
-              <div class="set-num">${sIdx + 1}셋</div>
-              <div class="stepper">
-                <button type="button" onclick="changeWeight(${exIdx}, ${sIdx}, -${ex.step})">-${ex.step}</button>
-                <span>${s.weight}kg</span>
-                <button type="button" onclick="changeWeight(${exIdx}, ${sIdx}, ${ex.step})">+${ex.step}</button>
-              </div>
-              <div class="stepper">
-                <button type="button" onclick="changeReps(${exIdx}, ${sIdx}, -1)">-</button>
-                <span>${s.reps}회</span>
-                <button type="button" onclick="changeReps(${exIdx}, ${sIdx}, 1)">+</button>
-              </div>
-              <button type="button" class="check-btn ${s.done ? "done" : ""}" onclick="toggleSetDone(${exIdx}, ${sIdx})">
-                ${s.done ? "✓" : ""}
-              </button>
-            </div>
-          `).join("")}
-        </div>
-        <div class="ex-footer">
-          <span class="note-text">${escapeHtml(ex.note)}</span>
-          <div style="display:flex; gap:5px; align-items:center;">
-            <select onchange="changeRest(${exIdx}, Number(this.value))" style="background:var(--bg); color:var(--muted); border:1px solid var(--border); border-radius:7px; padding:4px 6px; font-size:0.72rem;">
-              <option value="60" ${ex.restSec === 60 ? "selected" : ""}>휴식 1분</option>
-              <option value="75" ${ex.restSec === 75 ? "selected" : ""}>휴식 75초(고립)</option>
-              <option value="90" ${ex.restSec === 90 ? "selected" : ""}>휴식 1분30</option>
-              <option value="120" ${ex.restSec === 120 ? "selected" : ""}>휴식 2분(보조)</option>
-              <option value="150" ${ex.restSec === 150 ? "selected" : ""}>휴식 2분30(다관절)</option>
-            </select>
-            <button type="button" onclick="removeSet(${exIdx})" class="outline" style="padding:4px 8px; font-size:0.72rem;">-세트</button>
-            <button type="button" onclick="addSet(${exIdx})" class="outline" style="padding:4px 8px; font-size:0.72rem;">+세트</button>
-          </div>
-        </div>
-      </div>
-    `).join("");
+      const head = document.createElement("div");
+      head.innerHTML = `<div class="ex-name">${ex.name}</div>`;
+
+      const meta = document.createElement("div");
+      meta.className = "ex-meta";
+
+      const toggleBox = document.createElement("div");
+      toggleBox.className = "step-toggle";
+
+      const isoBtn = document.createElement("button");
+      isoBtn.type = "button";
+      isoBtn.textContent = "고립 1kg";
+      if (ex.step === 1) isoBtn.className = "active-iso";
+      isoBtn.addEventListener("click", () => { ex.step = 1; saveDb(db); render(); });
+
+      const compBtn = document.createElement("button");
+      compBtn.type = "button";
+      compBtn.textContent = "다관절 5kg";
+      if (ex.step === 5) compBtn.className = "active-comp";
+      compBtn.addEventListener("click", () => { ex.step = 5; saveDb(db); render(); });
+
+      toggleBox.appendChild(isoBtn);
+      toggleBox.appendChild(compBtn);
+      meta.appendChild(toggleBox);
+
+      const restBtn = document.createElement("button");
+      restBtn.type = "button";
+      restBtn.className = "rest-pill";
+      restBtn.textContent = `⏱ 추천 휴식 ${fmtRest(ex.restSec)}`;
+      restBtn.addEventListener("click", () => startTimer(ex.restSec, `${ex.name} 휴식`));
+      meta.appendChild(restBtn);
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "outline";
+      delBtn.style.marginLeft = "auto";
+      delBtn.style.padding = "4px 8px";
+      delBtn.style.fontSize = "0.72rem";
+      delBtn.textContent = "삭제";
+      delBtn.addEventListener("click", () => {
+        day.exercises.splice(exIdx, 1);
+        saveDb(db);
+        render();
+      });
+      meta.appendChild(delBtn);
+
+      head.appendChild(meta);
+      card.appendChild(head);
+
+      ex.sets.forEach((s, sIdx) => {
+        const sRow = document.createElement("div");
+        sRow.className = "set-row";
+
+        const numEl = document.createElement("div");
+        numEl.className = "set-num";
+        numEl.textContent = `${sIdx + 1}셋`;
+
+        const wStep = document.createElement("div");
+        wStep.className = "stepper";
+        const wMinus = document.createElement("button");
+        wMinus.type = "button";
+        wMinus.textContent = `-${ex.step}`;
+        wMinus.addEventListener("click", () => {
+          s.weight = Math.max(0, Number((s.weight - ex.step).toFixed(2)));
+          saveDb(db);
+          render();
+        });
+        const wVal = document.createElement("span");
+        wVal.textContent = `${s.weight}kg`;
+        const wPlus = document.createElement("button");
+        wPlus.type = "button";
+        wPlus.textContent = `+${ex.step}`;
+        wPlus.addEventListener("click", () => {
+          s.weight = Number((s.weight + ex.step).toFixed(2));
+          saveDb(db);
+          render();
+        });
+        wStep.appendChild(wMinus);
+        wStep.appendChild(wVal);
+        wStep.appendChild(wPlus);
+
+        const rStep = document.createElement("div");
+        rStep.className = "stepper";
+        const rMinus = document.createElement("button");
+        rMinus.type = "button";
+        rMinus.textContent = "-";
+        rMinus.addEventListener("click", () => {
+          s.reps = Math.max(1, s.reps - 1);
+          saveDb(db);
+          render();
+        });
+        const rVal = document.createElement("span");
+        rVal.textContent = `${s.reps}회`;
+        const rPlus = document.createElement("button");
+        rPlus.type = "button";
+        rPlus.textContent = "+";
+        rPlus.addEventListener("click", () => {
+          s.reps += 1;
+          saveDb(db);
+          render();
+        });
+        rStep.appendChild(rMinus);
+        rStep.appendChild(rVal);
+        rStep.appendChild(rPlus);
+
+        const chkBtn = document.createElement("button");
+        chkBtn.type = "button";
+        chkBtn.className = `check-btn ${s.done ? "done" : ""}`;
+        chkBtn.textContent = s.done ? "✓" : "";
+        chkBtn.addEventListener("click", () => {
+          s.done = !s.done;
+          saveDb(db);
+          render();
+          if (s.done) startTimer(ex.restSec, `${ex.name} 휴식`);
+        });
+
+        sRow.appendChild(numEl);
+        sRow.appendChild(wStep);
+        sRow.appendChild(rStep);
+        sRow.appendChild(chkBtn);
+        card.appendChild(sRow);
+      });
+
+      const foot = document.createElement("div");
+      foot.className = "ex-footer";
+      foot.innerHTML = `<span style="font-size:0.74rem; color:var(--muted);">${ex.note || ""}</span>`;
+
+      const footBtns = document.createElement("div");
+      footBtns.style.display = "flex";
+      footBtns.style.gap = "5px";
+
+      const minusSetBtn = document.createElement("button");
+      minusSetBtn.type = "button";
+      minusSetBtn.className = "outline";
+      minusSetBtn.style.padding = "4px 8px";
+      minusSetBtn.style.fontSize = "0.72rem";
+      minusSetBtn.textContent = "-세트";
+      minusSetBtn.addEventListener("click", () => {
+        if (ex.sets.length > 1) { ex.sets.pop(); saveDb(db); render(); }
+      });
+
+      const plusSetBtn = document.createElement("button");
+      plusSetBtn.type = "button";
+      plusSetBtn.className = "outline";
+      plusSetBtn.style.padding = "4px 8px";
+      plusSetBtn.style.fontSize = "0.72rem";
+      plusSetBtn.textContent = "+세트";
+      plusSetBtn.addEventListener("click", () => {
+        const last = ex.sets[ex.sets.length - 1] || { weight: 20, reps: 10 };
+        ex.sets.push({ weight: last.weight, reps: last.reps, done: false });
+        saveDb(db);
+        render();
+      });
+
+      footBtns.appendChild(minusSetBtn);
+      footBtns.appendChild(plusSetBtn);
+      foot.appendChild(footBtns);
+      card.appendChild(foot);
+      listEl.appendChild(card);
+    });
   }
 
-  window.selectDay = function (idx) {
-    currentState.selectedDay = idx;
-    saveState(currentState);
-    render();
-  };
-
-  window.toggleDayRest = function () {
-    const day = currentState.days[currentState.selectedDay];
-    day.isRest = !day.isRest;
-    if (!day.isRest && day.title.includes("휴식")) day.title = "자유 분할 운동일";
-    saveState(currentState);
-    render();
-  };
-
-  window.updateDayTitle = function (val) {
-    currentState.days[currentState.selectedDay].title = val;
-    saveState(currentState);
-  };
-
-  window.setStep = function (exIdx, step) {
-    currentState.days[currentState.selectedDay].exercises[exIdx].step = step;
-    saveState(currentState);
-    render();
-  };
-
-  window.changeRest = function (exIdx, sec) {
-    currentState.days[currentState.selectedDay].exercises[exIdx].restSec = sec;
-    saveState(currentState);
-    render();
-  };
-
-  window.changeWeight = function (exIdx, sIdx, delta) {
-    const set = currentState.days[currentState.selectedDay].exercises[exIdx].sets[sIdx];
-    set.weight = Math.max(0, Number((set.weight + delta).toFixed(2)));
-    saveState(currentState);
-    render();
-  };
-
-  window.changeReps = function (exIdx, sIdx, delta) {
-    const set = currentState.days[currentState.selectedDay].exercises[exIdx].sets[sIdx];
-    set.reps = Math.max(1, set.reps + delta);
-    saveState(currentState);
-    render();
-  };
-
-  window.toggleSetDone = function (exIdx, sIdx) {
-    const ex = currentState.days[currentState.selectedDay].exercises[exIdx];
-    const set = ex.sets[sIdx];
-    set.done = !set.done;
-    saveState(currentState);
-    render();
-    if (set.done && currentState.autoStartTimer) {
-      window.startRestTimer(ex.restSec, `${ex.name} 휴식`);
+  // 패널 버튼 이벤트 연결
+  document.getElementById("btnToggleBackup").addEventListener("click", () => {
+    const panel = document.getElementById("backupPanel");
+    panel.classList.toggle("open");
+    if (panel.classList.contains("open")) {
+      document.getElementById("backupArea").value = JSON.stringify(db, null, 2);
+      document.getElementById("backupStatus").textContent = "";
     }
-  };
+  });
 
-  window.addSet = function (exIdx) {
-    const sets = currentState.days[currentState.selectedDay].exercises[exIdx].sets;
-    const last = sets[sets.length - 1] || { weight: 20, reps: 10 };
-    sets.push({ weight: last.weight, reps: last.reps, done: false });
-    saveState(currentState);
-    render();
-  };
+  document.getElementById("btnLoadCurrentJson").addEventListener("click", () => {
+    document.getElementById("backupArea").value = JSON.stringify(db, null, 2);
+    document.getElementById("backupStatus").textContent = "현재 저장된 기록을 불러왔습니다.";
+  });
 
-  window.removeSet = function (exIdx) {
-    const sets = currentState.days[currentState.selectedDay].exercises[exIdx].sets;
-    if (sets.length > 1) {
-      sets.pop();
-      saveState(currentState);
-      render();
-    }
-  };
-
-  window.deleteExercise = function (exIdx) {
-    if (!confirm("이 종목을 삭제할까요?")) return;
-    currentState.days[currentState.selectedDay].exercises.splice(exIdx, 1);
-    saveState(currentState);
-    render();
-  };
-
-  window.resetChecks = function () {
-    currentState.days[currentState.selectedDay].exercises.forEach((ex) => {
-      ex.sets.forEach((s) => { s.done = false; });
-    });
-    saveState(currentState);
-    render();
-  };
-
-  // 모달 제어
-  window.closeModal = function (id) {
-    document.getElementById(id).classList.remove("open");
-  };
-
-  window.openScanModal = function () {
-    scannedItems = scanStorageKeys();
-    const wrap = document.getElementById("scanResultsWrap");
-    if (!scannedItems.length) {
-      wrap.innerHTML = `<div class="scan-item">현재 주소(${escapeHtml(location.href)})의 localStorage에 이전 트래커 키가 없습니다. 전에 쓰던 파일/주소와 같은 경로인지 확인하거나, 백업/복원에서 JSON을 붙여넣어 복원하세요.</div>`;
-    } else {
-      wrap.innerHTML = scannedItems.map((it, i) => `
-        <div class="scan-item">
-          <div style="font-weight:700; margin-bottom:4px;">${escapeHtml(it.key)} (${it.raw.length}자)</div>
-          <div style="color:var(--muted); word-break:break-all; margin-bottom:6px;">${escapeHtml(it.raw.slice(0, 140))}${it.raw.length > 140 ? "..." : ""}</div>
-          ${it.normalized
-            ? `<button type="button" onclick="applyScanned(${i})" class="success" style="padding:5px 9px; font-size:0.74rem;">이 키의 기록으로 복구</button>`
-            : `<button type="button" onclick="copyScanned(${i})" class="outline" style="padding:5px 9px; font-size:0.74rem;">원본 JSON 복사</button>`
-          }
-        </div>
-      `).join("");
-    }
-    document.getElementById("scanModal").classList.add("open");
-  };
-
-  window.applyScanned = function (i) {
-    const item = scannedItems[i];
-    if (!item || !item.normalized) return;
-    saveState(item.normalized);
-    noticeMessage = `"${item.key}" 키의 기록을 복구했습니다.`;
-    window.closeModal("scanModal");
-    render();
-  };
-
-  window.copyScanned = function (i) {
-    const item = scannedItems[i];
-    if (!item) return;
-    if (navigator.clipboard) navigator.clipboard.writeText(item.raw).catch(() => {});
-    alert(`"${item.key}" 원본 텍스트를 복사했습니다. 백업/복원 창에 붙여넣어 확인해 보세요.`);
-  };
-
-  window.openAddModal = function () {
-    document.getElementById("newExName").value = "";
-    document.getElementById("newExNote").value = "";
-    document.getElementById("addModal").classList.add("open");
-  };
-
-  window.syncRecommendedRestOnModal = function () {
-    const step = Number(document.getElementById("newExStep").value);
-    document.getElementById("newExRest").value = step === 1 ? "75" : "120";
-  };
-
-  window.saveNewExercise = function () {
-    const name = document.getElementById("newExName").value.trim();
-    if (!name) return alert("운동 이름을 입력해 주세요.");
-    const step = Number(document.getElementById("newExStep").value);
-    const restSec = Number(document.getElementById("newExRest").value);
-    const weight = Number(document.getElementById("newExWeight").value) || 0;
-    const reps = Number(document.getElementById("newExReps").value) || 10;
-    const setsCount = Number(document.getElementById("newExSets").value) || 3;
-    const note = document.getElementById("newExNote").value.trim();
-
-    currentState.days[currentState.selectedDay].exercises.push(
-      createExercise(name, step, restSec, weight, reps, setsCount, note)
-    );
-    saveState(currentState);
-    window.closeModal("addModal");
-    render();
-  };
-
-  window.openPresetModal = function () {
-    document.getElementById("presetModal").classList.add("open");
-  };
-
-  window.applyPreset = function (type) {
-    if (!confirm("선택한 프리셋으로 요일·운동 구성을 덮어쓸까요?")) return;
-    saveState(buildPresetData(type));
-    window.closeModal("presetModal");
-    render();
-  };
-
-  window.openBackupModal = function () {
-    document.getElementById("backupJsonArea").value = JSON.stringify(currentState, null, 2);
-    document.getElementById("backupModal").classList.add("open");
-  };
-
-  window.copyBackupJson = function () {
-    const area = document.getElementById("backupJsonArea");
+  document.getElementById("btnCopyJson").addEventListener("click", () => {
+    const area = document.getElementById("backupArea");
     area.select();
     if (navigator.clipboard) navigator.clipboard.writeText(area.value).catch(() => {});
-    alert("전체 기록 JSON이 복사되었습니다.");
-  };
+    document.getElementById("backupStatus").textContent = "JSON을 선택/복사했습니다.";
+  });
 
-  window.restoreBackupJson = function () {
-    const rawText = document.getElementById("backupJsonArea").value.trim();
-    if (!rawText) return alert("복원할 JSON 데이터를 먼저 붙여넣어 주세요.");
+  document.getElementById("btnRestoreJson").addEventListener("click", () => {
+    const statusEl = document.getElementById("backupStatus");
     try {
-      const parsed = JSON.parse(rawText);
-      const normalized = normalizeCandidateData(parsed);
-      if (!normalized) {
-        return alert("요일(days) 구조가 포함된 트래커 JSON 형식이 아닙니다.");
+      const parsed = JSON.parse(document.getElementById("backupArea").value);
+      if (!parsed || !Array.isArray(parsed.days) || parsed.days.length !== 7) {
+        statusEl.style.color = "#fca5a5";
+        statusEl.textContent = "요일(days) 7일 배열이 포함된 올바른 JSON이 아닙니다.";
+        return;
       }
-      saveState(normalized);
-      noticeMessage = "붙여넣은 JSON 데이터가 정상 복원되었습니다.";
-      window.closeModal("backupModal");
+      saveDb(parsed);
       render();
-      alert("복원이 완료되었습니다.");
+      statusEl.style.color = "#6ee7b7";
+      statusEl.textContent = "복원이 완료되었습니다! 아래 운동 카드에 반영되었습니다.";
     } catch (e) {
-      alert("JSON 문법이 올바르지 않습니다. 전체 복사된 JSON을 그대로 붙여넣어 주세요.");
+      statusEl.style.color = "#fca5a5";
+      statusEl.textContent = "JSON 형식이 올바르지 않습니다. 붙여넣은 텍스트를 확인해 주세요.";
     }
-  };
+  });
 
-  updateNotifyBtn();
+  document.getElementById("btnToggleAdd").addEventListener("click", () => {
+    document.getElementById("addPanel").classList.toggle("open");
+    document.getElementById("addStatus").textContent = "";
+  });
+
+  document.getElementById("btnCancelAdd").addEventListener("click", () => {
+    document.getElementById("addPanel").classList.remove("open");
+  });
+
+  document.getElementById("btnSaveExercise").addEventListener("click", () => {
+    const statusEl = document.getElementById("addStatus");
+    const name = document.getElementById("addName").value.trim();
+    if (!name) {
+      statusEl.style.color = "#fca5a5";
+      statusEl.textContent = "운동 이름을 입력해 주세요.";
+      return;
+    }
+    const day = db.days[db.selectedDay];
+    if (day.isRest) day.isRest = false;
+    day.exercises.push(makeEx(
+      name,
+      Number(document.getElementById("addStep").value),
+      Number(document.getElementById("addRest").value),
+      Number(document.getElementById("addWeight").value) || 0,
+      Number(document.getElementById("addReps").value) || 10,
+      Number(document.getElementById("addSets").value) || 3,
+      document.getElementById("addNote").value.trim()
+    ));
+    saveDb(db);
+    render();
+    document.getElementById("addName").value = "";
+    document.getElementById("addNote").value = "";
+    statusEl.style.color = "#6ee7b7";
+    statusEl.textContent = `"${name}" 종목이 추가되었습니다.`;
+  });
+
+  document.getElementById("btnPreset4").addEventListener("click", () => {
+    saveDb(createDefaultData("4day"));
+    render();
+  });
+
+  document.getElementById("btnPreset5").addEventListener("click", () => {
+    saveDb(createDefaultData("5day"));
+    render();
+  });
+
+  document.querySelectorAll("[data-rest]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      startTimer(Number(btn.dataset.rest), btn.dataset.label);
+    });
+  });
+
+  document.getElementById("btnPlus15").addEventListener("click", () => {
+    const t = readTimer();
+    const base = t ? Math.max(Date.now(), t.endTime) : Date.now();
+    writeTimer({ endTime: base + 15000, label: t ? t.label : "휴식 중", doneNotified: false });
+    syncTimer();
+    if (!timerInterval) timerInterval = setInterval(syncTimer, 250);
+  });
+
+  document.getElementById("btnStopTimer").addEventListener("click", () => {
+    writeTimer(null);
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    document.getElementById("timerDisplay").classList.remove("finished");
+    document.getElementById("timerDisplay").textContent = "02:00";
+    document.getElementById("timerSubLabel").textContent = "휴식 타이머 대기 중";
+  });
+
   render();
-  if (getTimerObj()) {
-    tickTimer();
-    timerInterval = setInterval(tickTimer, 250);
+  if (readTimer()) {
+    syncTimer();
+    timerInterval = setInterval(syncTimer, 250);
   }
-})();
 </script>
 </body>
 </html>
