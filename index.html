@@ -237,6 +237,11 @@
       border: 1px solid var(--border);
       color: var(--muted);
     }
+    button.mini-btn {
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      border-radius: 7px;
+    }
 
     .exercise-card {
       background: var(--card);
@@ -246,7 +251,20 @@
       margin-bottom: 12px;
     }
 
-    .ex-name { font-size: 0.96rem; font-weight: 700; margin: 0 0 4px 0; }
+    .ex-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .ex-actions {
+      display: inline-flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .ex-name { font-size: 0.96rem; font-weight: 700; margin: 0 0 2px 0; }
     .ex-note { font-size: 0.74rem; color: var(--muted); margin-bottom: 10px; }
 
     .set-row {
@@ -294,6 +312,30 @@
       flex-wrap: wrap;
     }
 
+    .add-ex-form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .form-grid input, .form-grid select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+    }
+    .form-grid .full { grid-column: 1 / -1; }
+
     .timer-bar {
       position: fixed;
       bottom: 0;
@@ -338,6 +380,7 @@
 <div class="container">
   <div class="panel-card" id="dayBanner"></div>
   <div id="exerciseList"></div>
+  <div id="addExerciseArea"></div>
 </div>
 
 <div class="timer-bar">
@@ -358,10 +401,11 @@
 
 <script>
 (function () {
-  var STORAGE_KEY = "WORKOUT_TRACKER_TREADMILL_V1";
+  var STORAGE_KEY = "WORKOUT_TRACKER_TREADMILL_V2";
   var TIMER_KEY = "WORKOUT_TRACKER_TIMER_END_V1";
   var DAYS = ["월", "화", "수", "목", "금", "토", "일"];
   var timerId = null;
+  var showAddForm = false;
 
   function ex(name, step, restSec, weight, reps, sets, note, kcalPerSetAt71kg) {
     return {
@@ -378,12 +422,12 @@
 
   function makeCardio() {
     return {
-      type: "interval", // "interval" | "steady"
+      type: "interval",
       minutes: 20,
-      incline: 8,       // 경사도 (%)
-      rounds: 6,        // 인터벌 라운드 수
-      modSpeed: 6.5,    // 중강도 속도 (km/h)
-      lowSpeed: 3.5,    // 저강도 속도 (km/h)
+      incline: 8,
+      rounds: 6,
+      modSpeed: 6.5,
+      lowSpeed: 3.5,
       done: false
     };
   }
@@ -514,7 +558,6 @@
     if (cardio.type === "interval") {
       var avgSpeed = ((Number(cardio.modSpeed) || 6.5) + (Number(cardio.lowSpeed) || 3.5)) / 2;
       var roundFactor = 1 + Math.min(0.25, Math.max(0, ((Number(cardio.rounds) || 6) - 4) * 0.03));
-      // 71kg, 20분, 경사 8%, 중강도 6.5 / 저강도 3.5, 6라운드 기준 체감 ~350 kcal 수준 보정
       var kcalPerMin = (11.5 + avgSpeed * 0.65) * incBonus * roundFactor;
       return Math.round(cardio.minutes * kcalPerMin * (bw / 71));
     } else {
@@ -653,6 +696,117 @@
     return box;
   }
 
+  function renderAddExerciseArea(day) {
+    var area = document.getElementById("addExerciseArea");
+    area.innerHTML = "";
+    if (day.isRest) return;
+
+    if (!showAddForm) {
+      var openBtn = document.createElement("button");
+      openBtn.type = "button";
+      openBtn.className = "primary";
+      openBtn.style.width = "100%";
+      openBtn.style.padding = "10px";
+      openBtn.textContent = "+ 이 요일에 운동 추가";
+      openBtn.addEventListener("click", function () {
+        showAddForm = true;
+        render();
+      });
+      area.appendChild(openBtn);
+      return;
+    }
+
+    var form = document.createElement("div");
+    form.className = "add-ex-form";
+    form.innerHTML = "<strong style='font-size:0.88rem;'>새 운동 추가</strong>";
+
+    var grid = document.createElement("div");
+    grid.className = "form-grid";
+
+    var nameInp = document.createElement("input");
+    nameInp.type = "text";
+    nameInp.placeholder = "종목명 (예: 딥스, 레그프레스)";
+    nameInp.className = "full";
+
+    var weightInp = document.createElement("input");
+    weightInp.type = "number";
+    weightInp.placeholder = "초기 무게(kg)";
+    weightInp.value = "20";
+    weightInp.step = "0.5";
+
+    var repsInp = document.createElement("input");
+    repsInp.type = "number";
+    repsInp.placeholder = "목표 횟수";
+    repsInp.value = "12";
+    repsInp.min = "1";
+    repsInp.max = "20";
+
+    var setsInp = document.createElement("input");
+    setsInp.type = "number";
+    setsInp.placeholder = "세트 수";
+    setsInp.value = "3";
+    setsInp.min = "1";
+    setsInp.max = "10";
+
+    var stepSel = document.createElement("select");
+    stepSel.innerHTML = "<option value='5'>다관절 증량 (+5kg)</option><option value='1'>고립 증량 (+1kg)</option>";
+
+    var restInp = document.createElement("input");
+    restInp.type = "number";
+    restInp.placeholder = "휴식(초)";
+    restInp.value = "120";
+    restInp.className = "full";
+
+    grid.appendChild(nameInp);
+    grid.appendChild(weightInp);
+    grid.appendChild(repsInp);
+    grid.appendChild(setsInp);
+    grid.appendChild(stepSel);
+    grid.appendChild(restInp);
+    form.appendChild(grid);
+
+    var btnRow = document.createElement("div");
+    btnRow.style.display = "flex";
+    btnRow.style.justifyContent = "flex-end";
+    btnRow.style.gap = "6px";
+    btnRow.style.marginTop = "10px";
+
+    var cancelBtn = document.createElement("button");
+    cancelBtn.type = "button";
+    cancelBtn.className = "outline";
+    cancelBtn.textContent = "취소";
+    cancelBtn.addEventListener("click", function () {
+      showAddForm = false;
+      render();
+    });
+
+    var saveBtn = document.createElement("button");
+    saveBtn.type = "button";
+    saveBtn.className = "primary";
+    saveBtn.textContent = "추가 저장";
+    saveBtn.addEventListener("click", function () {
+      var exName = (nameInp.value || "").trim();
+      if (!exName) {
+        nameInp.focus();
+        return;
+      }
+      var stVal = Number(stepSel.value) === 1 ? 1 : 5;
+      var wVal = Math.max(0, Number(weightInp.value) || 0);
+      var rVal = Math.min(20, Math.max(1, Number(repsInp.value) || 10));
+      var sVal = Math.min(10, Math.max(1, Number(setsInp.value) || 3));
+      var restVal = Math.max(15, Number(restInp.value) || 120);
+      day.exercises.push(ex(exName, stVal, restVal, wVal, rVal, sVal, "사용자 추가 종목", stVal === 5 ? 11.0 : 6.0));
+      showAddForm = false;
+      saveRoutine(state);
+      render();
+    });
+
+    btnRow.appendChild(cancelBtn);
+    btnRow.appendChild(saveBtn);
+    form.appendChild(btnRow);
+    area.appendChild(form);
+  }
+
   function render() {
     var bwInput = document.getElementById("bodyWeightInput");
     if (bwInput) bwInput.value = state.bodyWeight;
@@ -666,6 +820,7 @@
       btn.innerHTML = "<span>" + DAYS[idx] + "</span><span style='font-size:0.65rem;color:var(--muted);margin-top:2px;'>" + (d.isRest ? "휴식" : "운동") + "</span><span class='dot'></span>";
       btn.addEventListener("click", function () {
         state.selectedDay = idx;
+        showAddForm = false;
         saveRoutine(state);
         render();
       });
@@ -825,15 +980,69 @@
 
     if (day.isRest) {
       list.innerHTML = "<div class='panel-card' style='text-align:center;color:var(--muted);'>" + DAYS[state.selectedDay] + "요일은 휴식일입니다.</div>";
+      renderAddExerciseArea(day);
       return;
     }
 
-    day.exercises.forEach(function (e) {
+    day.exercises.forEach(function (e, exIdx) {
       var card = document.createElement("div");
       card.className = "exercise-card";
 
       var head = document.createElement("div");
-      head.innerHTML = "<div class='ex-name'>" + e.name + "</div><div class='ex-note'>" + e.note + " · 추천휴식 " + e.restSec + "초 · 증량 " + e.step + "kg</div>";
+      head.className = "ex-header";
+
+      var titleWrap = document.createElement("div");
+      titleWrap.innerHTML = "<div class='ex-name'>" + e.name + "</div><div class='ex-note'>" + e.note + " · 추천휴식 " + e.restSec + "초 · 증량 " + e.step + "kg</div>";
+
+      var actWrap = document.createElement("div");
+      actWrap.className = "ex-actions";
+
+      var upBtn = document.createElement("button");
+      upBtn.type = "button";
+      upBtn.className = "outline mini-btn";
+      upBtn.textContent = "↑";
+      upBtn.disabled = exIdx === 0;
+      upBtn.addEventListener("click", function () {
+        if (exIdx > 0) {
+          var tmp = day.exercises[exIdx - 1];
+          day.exercises[exIdx - 1] = day.exercises[exIdx];
+          day.exercises[exIdx] = tmp;
+          saveRoutine(state);
+          render();
+        }
+      });
+
+      var dnBtn = document.createElement("button");
+      dnBtn.type = "button";
+      dnBtn.className = "outline mini-btn";
+      dnBtn.textContent = "↓";
+      dnBtn.disabled = exIdx === day.exercises.length - 1;
+      dnBtn.addEventListener("click", function () {
+        if (exIdx < day.exercises.length - 1) {
+          var tmp = day.exercises[exIdx + 1];
+          day.exercises[exIdx + 1] = day.exercises[exIdx];
+          day.exercises[exIdx] = tmp;
+          saveRoutine(state);
+          render();
+        }
+      });
+
+      var delExBtn = document.createElement("button");
+      delExBtn.type = "button";
+      delExBtn.className = "outline mini-btn";
+      delExBtn.textContent = "삭제";
+      delExBtn.addEventListener("click", function () {
+        day.exercises.splice(exIdx, 1);
+        saveRoutine(state);
+        render();
+      });
+
+      actWrap.appendChild(upBtn);
+      actWrap.appendChild(dnBtn);
+      actWrap.appendChild(delExBtn);
+
+      head.appendChild(titleWrap);
+      head.appendChild(actWrap);
       card.appendChild(head);
 
       e.sets.forEach(function (s, sIdx) {
@@ -949,6 +1158,8 @@
 
       list.appendChild(card);
     });
+
+    renderAddExerciseArea(day);
   }
 
   document.getElementById("bodyWeightInput").addEventListener("change", function (ev) {
