@@ -639,12 +639,6 @@
 
   var state = loadRoutine();
 
-  /* ACSM 경사/속도 VO2 기반 유산소 칼로리 계산식(오차 최소화)
-     - speed(km/h) -> m/min: km/h * 1000 / 60 = km/h * 16.6667
-     - grade: incline(%) / 100
-     - VO2 (mL/kg/min) = 0.1 * speed_mpm + 1.8 * speed_mpm * grade + 3.5
-     - 1 L O2 ≈ 4.85 kcal -> kcal/min = (VO2 / 1000) * bw * 4.85
-     - 인터벌 시 중/저강도 평균 VO2에 라운드 전환(가감속/심박 변동) 미세 보정 적용 */
   function calcCardioKcal(cardio, bw) {
     if (!cardio || cardio.minutes <= 0) return 0;
     var grade = Math.max(0, Number(cardio.incline) || 0) / 100;
@@ -1243,7 +1237,87 @@
 
       var stepToggleBtn = document.createElement("button");
       stepToggleBtn.type = "button";
-      stepToggleBtn.className = "
-      
-      </body>
+      stepToggleBtn.className = "outline";
+      stepToggleBtn.textContent = e.step === 1 ? "고립(1kg) → 다관절(5kg)" : "다관절(5kg) → 고립(1kg)";
+      stepToggleBtn.addEventListener("click", function () {
+        e.step = e.step === 1 ? 5 : 1;
+        saveRoutine(state);
+        render();
+      });
+
+      var delSetBtn = document.createElement("button");
+      delSetBtn.type = "button";
+      delSetBtn.className = "outline";
+      delSetBtn.textContent = "-세트";
+      delSetBtn.addEventListener("click", function () {
+        if (e.sets.length > 1) { e.sets.pop(); saveRoutine(state); render(); }
+      });
+
+      var addSetBtn = document.createElement("button");
+      addSetBtn.type = "button";
+      addSetBtn.className = "outline";
+      addSetBtn.textContent = "+세트";
+      addSetBtn.addEventListener("click", function () {
+        var last = e.sets[e.sets.length - 1] || { weight: 20, reps: 10 };
+        e.sets.push({ weight: last.weight, reps: last.reps, done: false });
+        saveRoutine(state);
+        render();
+      });
+
+      foot.appendChild(stepToggleBtn);
+      foot.appendChild(delSetBtn);
+      foot.appendChild(addSetBtn);
+      card.appendChild(foot);
+
+      list.appendChild(card);
+    });
+
+    renderAddExerciseArea(day);
+  }
+
+  document.getElementById("bodyWeightInput").addEventListener("change", function (ev) {
+    var val = Number(ev.target.value);
+    if (val > 0) {
+      state.bodyWeight = val;
+      saveRoutine(state);
+      render();
+    }
+  });
+
+  document.getElementById("btnNotify").addEventListener("click", function () {
+    if ("Notification" in window) {
+      Notification.requestPermission();
+    }
+  });
+
+  document.querySelectorAll("[data-sec]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      startTimer(Number(b.getAttribute("data-sec")), b.getAttribute("data-label"));
+    });
+  });
+
+  document.getElementById("btnAdd15").addEventListener("click", function () {
+    var t = getTimer();
+    var base = t ? Math.max(Date.now(), t.endTime) : Date.now();
+    setTimer({ endTime: base + 15000, label: t ? t.label : "휴식 중", notified: false });
+    tick();
+    if (!timerId) timerId = setInterval(tick, 250);
+  });
+
+  document.getElementById("btnClearTimer").addEventListener("click", function () {
+    setTimer(null);
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    document.getElementById("timerDisplay").classList.remove("finished");
+    document.getElementById("timerDisplay").textContent = "02:00";
+    document.getElementById("timerSubLabel").textContent = "휴식 타이머 대기 중";
+  });
+
+  render();
+  if (getTimer()) {
+    tick();
+    timerId = setInterval(tick, 250);
+  }
+})();
+</script>
+</body>
 </html>
